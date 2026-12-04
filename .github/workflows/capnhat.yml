@@ -1,0 +1,40 @@
+name: Cap nhat gia CCTV
+
+on:
+  schedule:
+    # 01:00 UTC = 08:00 gio Viet Nam
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capnhat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+
+      - name: Cai Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cai thu vien
+        run: pip install openpyxl
+
+      - name: Cap nhat gia
+        run: python CapNhatGia.py --no-mobile --no-backup
+
+      - name: Luu thay doi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add DanhMuc_CCTV.xlsx catalog-default.js
+          if git diff --cached --quiet; then
+            echo "Khong co thay doi gia."
+          else
+            git commit -m "Cap nhat gia CCTV $(date +'%d/%m/%Y %H:%M')"
+            git push
+          fi

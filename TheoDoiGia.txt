@@ -1,0 +1,27 @@
+# ============================================================
+#  DANH SÁCH MÃ SẢN PHẨM CẦN CẬP NHẬT GIÁ
+#  Nguồn: https://vuhoangtelecom.vn/
+# ------------------------------------------------------------
+#  - Mỗi dòng ghi 1 mã (SKU), ví dụ: DS-2CD2043G2-IU
+#  - Dòng bắt đầu bằng dấu # là ghi chú, tool sẽ bỏ qua.
+#  - Mã phải trùng với cột "Model" trong DanhMuc_CCTV.xlsx
+#    thì tool mới cập nhật được vào danh mục.
+#  - Mã chưa có trong danh mục vẫn được tra và ghi vào
+#    BaoCao_CapNhat.txt (kèm tên, giá, link) để bạn xem.
+# ------------------------------------------------------------
+#  SỬA XONG LƯU LẠI, RỒI NHÁY ĐÚP: CapNhatGia.bat
+# ============================================================
+
+# --- Mã đang có giá công khai trên web (cập nhật được ngay) ---
+DS-2CD2043G2-IU
+DS-2CD2343G2-IU
+DS-2CE56D0T-IR
+DS-7204HQHI-K1
+
+# --- Mã có trên web nhưng đang để "Liên hệ" / giá 0 ---
+# (Tool sẽ giữ nguyên giá cũ và ghi cảnh báo vào báo cáo)
+# DS-7604NI-K1/4P
+# DS-7608NI-K2/8P
+# DS-2CE16D0T-IT3
+
+# --- Thêm mã của bạn ở dưới đây, mỗi dòng 1 mã ---

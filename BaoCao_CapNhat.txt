@@ -1,0 +1,44 @@
+﻿CẬP NHẬT GIÁ CCTV - 04/12/2026 13:35
+Nguồn: https://vuhoangtelecom.vn/
+Chế độ: CẬP NHẬT THẬT
+
+TÓM TẮT
+  - Cập nhật giá : 4
+  - Giá ẩn/Liên hệ: 0
+  - Chưa có trong danh mục: 0
+  - Không tìm thấy : 0
+  - Lỗi mạng      : 0
+
+CHI TIẾT
+------------------------------------------------------------------------------
+[DS-2CD2043G2-IU] Camera IP thân trụ hồng ngoại 4MP HIKVISION DS-2CD2043G2-IU
+    Giá cũ  : 2.289.000 đ
+    Giá web : 2.289.000 đ  (0 đ)
+    Giá niêm yết: 4.490.000 đ
+    Tồn kho : Còn hàng
+    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-than-tru-hong-ngoa%cc%a3i-4mp-hikvision-ds-2cd2043g2-iu/
+
+[DS-2CD2343G2-IU] Camera IP bán cầu hồng ngoại 2MP HIKVISION DS-2CD2343G2-IU
+    Giá cũ  : 2.159.000 đ
+    Giá web : 2.159.000 đ  (0 đ)
+    Giá niêm yết: 4.159.000 đ
+    Tồn kho : Còn hàng
+    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-ban-cau-hong-ngoa%cc%a3i-2mp-hikvision-ds-2cd2343g2-iu/
+
+[DS-2CE56D0T-IR] Camera HDTVI Dome 2.0MP Hikvision DS-2CE56D0T-IR
+    Giá cũ  : 469.000 đ
+    Giá web : 469.000 đ  (0 đ)
+    Giá niêm yết: 890.000 đ
+    Tồn kho : Còn hàng
+    Link    : https://vuhoangtelecom.vn/san-pham/camera-hdtvi-dome-hikvision-ds-2ce56d0t-ir-2-0mp/
+
+[DS-7204HQHI-K1] Đầu ghi 4 kênh HDTVI H.265+ Hikvision DS-7204HQHI-K1
+    Giá cũ  : 1.399.000 đ
+    Giá web : 1.399.000 đ  (0 đ)
+    Giá niêm yết: 3.120.000 đ
+    Tồn kho : Còn hàng
+    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-4-kenh-hdtvi-h-265-hikvision-ds-7204hqhi-k1/
+
+------------------------------------------------------------------------------
+File danh mục: D:\Tool báo giá\DanhMuc_CCTV.xlsx
+File báo cáo: D:\Tool báo giá\BaoCao_CapNhat.txt

@@ -42,6 +42,8 @@
   .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;position:relative;transition:.15s}
   .card.selected{border-color:var(--primary2);box-shadow:0 0 0 2px rgba(45,116,184,.13);background:#fbfdff}
   .card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px}
+  .card.hot{border-color:#1f4e79;box-shadow:0 0 0 1px #1f4e79 inset}
+  .card.hot .name::after{content:'★ HAY BÁN';font-size:9px;color:#c0392b;font-weight:700;margin-left:6px;white-space:nowrap}
   .pick{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:700;cursor:pointer}
   .pick input{width:auto;margin:0}
   .code{color:var(--primary2)}
@@ -289,7 +291,7 @@ $('resetForm').onclick = () => {
 
 /* ===================== CATALOG UI ===================== */
 function renderGroups(){
-  const groups = ['Tất cả', ...Array.from(new Set(catalog.map(x => x.nhom))).filter(Boolean)];
+  const groups = ['Tất cả', '★ HAY BÁN', ...Array.from(new Set(catalog.map(x => x.nhom))).filter(Boolean)];
   if (!groups.includes(activeGroup)) activeGroup = 'Tất cả';
   $('groups').innerHTML = groups.map(g => '<button class="chip ' + (g === activeGroup ? 'active' : '') + '" data-g="' + esc(g) + '">' + esc(g) + '</button>').join('');
   $('groups').querySelectorAll('.chip').forEach(b => b.onclick = () => { activeGroup = b.dataset.g; renderGroups(); renderCatalog(); });
@@ -297,8 +299,9 @@ function renderGroups(){
 function renderCatalog(){
   const kw = $('search').value.trim().toLowerCase();
   const list = catalog.filter(x => {
-    const okGroup = activeGroup === 'Tất cả' || x.nhom === activeGroup;
-    const okKw = !kw || [x.ma,x.ten,x.model,x.nhom].join(' ').toLowerCase().includes(kw);
+    const hot = /★\s*HAY BÁN/i.test(x.ghichu || '');
+    const okGroup = activeGroup === 'Tất cả' || (activeGroup === '★ HAY BÁN' ? hot : x.nhom === activeGroup);
+    const okKw = !kw || [x.ma,x.ten,x.model,x.nhom,x.ghichu].join(' ').toLowerCase().includes(kw);
     return okGroup && okKw;
   });
   $('countInfo').textContent = 'Hiển thị ' + list.length + ' / ' + catalog.length + ' thiết bị';
@@ -306,7 +309,8 @@ function renderCatalog(){
   $('catalog').innerHTML = list.map(x => {
     const s = selected[x.id];
     const q = s ? s.qty : 1, p = s ? s.price : x.gia;
-    return '<div class="card ' + (s ? 'selected' : '') + '" data-id="' + esc(x.id) + '">' +
+    const isHot = /★\s*HAY BÁN/i.test(x.ghichu || '');
+    return '<div class="card ' + (s ? 'selected' : '') + (isHot ? ' hot' : '') + '" data-id="' + esc(x.id) + '">' +
       '<div class="card-top"><label class="pick"><input type="checkbox" class="chk" data-id="' + esc(x.id) + '" ' + (s ? 'checked' : '') + '><span class="code">' + esc(x.ma) + '</span><span class="tag">' + esc(x.nhom) + '</span></label><span class="warranty">BH ' + x.bh + 'th</span></div>' +
       '<div class="name">' + esc(x.ten) + '</div>' +
       '<div class="meta">' + esc(x.model) + (x.tinhtrang ? ' • ' + esc(x.tinhtrang) : '') + (x.ghichu ? '<br>' + esc(x.ghichu) : '') + '</div>' +

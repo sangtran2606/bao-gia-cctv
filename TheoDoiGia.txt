@@ -25,10 +25,11 @@ DS-7204HQHI-K1
 # DS-2CE16D0T-IT3
 
 # --- Thêm mã của bạn ở dưới đây, mỗi dòng 1 mã ---
+# Lưu ý: nhóm "Ổ cứng" luôn giữ giá nhập tay, không cần thêm mã vào đây.
 
 # --- Mã thông dụng thêm ngày 04/12/2026 ---
-TL-MS110P
-TL-MS106LP
+MS110P
+MS106LP
 DS-3E1520P-EI/M
 DS-3E1318P-EI/M
 DS-3E1309P-EI/M
@@ -47,7 +48,7 @@ DS-2CD1043G3-LIU
 DS-2CD1321G2H-LIU
 DS-2CD1121G2H-LIU
 DS-2CD1021G2H-LIU
-DH-CS4010-8ET2GT-60
+DH-CS4010-8ET-60
 DH-CS4006-4ET2GT-36
 DHI-NVR4232-4KS3
 DHI-NVR4116HS-4KS3

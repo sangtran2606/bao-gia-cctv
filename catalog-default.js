@@ -197,7 +197,7 @@ window.DEFAULT_CATALOG = [
     1290000,
     36,
     "Mới",
-    "Chuyên dụng 24/7"
+    "Chuyên dụng 24/7 | Giá nhập tay"
   ],
   [
     "HDD-002",
@@ -207,7 +207,7 @@ window.DEFAULT_CATALOG = [
     1890000,
     36,
     "Mới",
-    "Chuyên dụng 24/7"
+    "Chuyên dụng 24/7 | Giá nhập tay"
   ],
   [
     "HDD-003",
@@ -217,7 +217,7 @@ window.DEFAULT_CATALOG = [
     2990000,
     36,
     "Mới",
-    "Chuyên dụng 24/7"
+    "Chuyên dụng 24/7 | Giá nhập tay"
   ],
   [
     "HDD-004",
@@ -227,7 +227,7 @@ window.DEFAULT_CATALOG = [
     3090000,
     36,
     "Mới",
-    "Chuyên dụng 24/7"
+    "Chuyên dụng 24/7 | Giá nhập tay"
   ],
   [
     "NET-001",

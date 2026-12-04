@@ -1,12 +1,12 @@
-﻿CẬP NHẬT GIÁ CCTV - 04/12/2026 22:07
+﻿CẬP NHẬT GIÁ CCTV - 04/12/2026 22:29
 Nguồn: https://vuhoangtelecom.vn/
 Chế độ: CẬP NHẬT THẬT
 
 TÓM TẮT
-  - Cập nhật giá : 33
+  - Cập nhật giá : 36
   - Giá ẩn/Liên hệ: 0
   - Chưa có trong danh mục: 0
-  - Không tìm thấy : 4
+  - Không tìm thấy : 1
   - Lỗi mạng      : 0
 
 CHI TIẾT
@@ -39,11 +39,19 @@ CHI TIẾT
     Tồn kho : Còn hàng
     Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-4-kenh-hdtvi-h-265-hikvision-ds-7204hqhi-k1/
 
-[TL-MS110P] 
-    KHÔNG TÌM THẤY mã này trên web.
+[MS110P] Switch Để Bàn 10 Cổng 10/100M Mercusys MS110P
+    Giá cũ  : 599.000 đ
+    Giá web : 599.000 đ  (0 đ)
+    Giá niêm yết: 999.000 đ
+    Tồn kho : Còn hàng
+    Link    : https://vuhoangtelecom.vn/san-pham/switch-de-ban-10-cong-10-100m-mercusys-ms110p/
 
-[TL-MS106LP] 
-    KHÔNG TÌM THẤY mã này trên web.
+[MS106LP] Switch Để Bàn 6 Cổng 10/100M Mercusys MS106LP
+    Giá cũ  : 429.000 đ
+    Giá web : 429.000 đ  (0 đ)
+    Giá niêm yết: 739.000 đ
+    Tồn kho : Còn hàng
+    Link    : https://vuhoangtelecom.vn/san-pham/switch-de-ban-6-cong-10-100m-mercusys-ms106lp/
 
 [DS-3E1520P-EI/M] Switch 16 cổng PoE HIKVISION DS-3E1520P-EI/M
     Giá cũ  : 5.700.000 đ
@@ -167,8 +175,12 @@ CHI TIẾT
     Tồn kho : Còn hàng
     Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-2mp-hikvision-ds-2cd1021g2h-liu/
 
-[DH-CS4010-8ET2GT-60] 
-    KHÔNG TÌM THẤY mã này trên web.
+[DH-CS4010-8ET-60] Switch PoE Cloud 10 port DAHUA DH-CS4010-8ET-60
+    Giá cũ  : 890.000 đ
+    Giá web : 890.000 đ  (0 đ)
+    Giá niêm yết: 1.739.000 đ
+    Tồn kho : Còn hàng
+    Link    : https://vuhoangtelecom.vn/san-pham/switch-poe-cloud-10-port-dahua-dh-cs4010-8et-60/
 
 [DH-CS4006-4ET2GT-36] Switch 6 cổng DAHUA DH-CS4006-4ET2GT-36
     Giá cũ  : 570.000 đ

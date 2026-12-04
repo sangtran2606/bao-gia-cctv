@@ -66,6 +66,8 @@
   .modal-bar{background:#fff;max-width:794px;margin:0 auto 10px;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
   .a4{background:#fff;max-width:794px;margin:0 auto;padding:46px 50px;min-height:1123px;box-shadow:0 4px 25px rgba(0,0,0,.18);font-family:'Times New Roman',serif;color:#111;font-size:13px;line-height:1.5}
   .a4 .center{text-align:center}
+  .a4 .seller{text-align:center;margin-bottom:14px;font-size:12px;line-height:1.45}
+  .a4 .seller .seller-name{font-size:15px;font-weight:bold;color:#1f4e79}
   .a4 h1{font-size:22px;text-align:center;margin:18px 0 4px}
   .a4 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
   .a4 th,.a4 td{border:1px solid #333;padding:6px 5px}
@@ -116,12 +118,23 @@
       <label class="field"><span>Số báo giá</span><input id="quoteNo" value="BGCCTV-2026-001"></label>
       <label class="field"><span>Ngày lập</span><input type="date" id="quoteDate"></label>
     </div>
-    <label class="field"><span>Tên khách hàng</span><input id="customer" placeholder="Nguyễn Văn A"></label>
-    <label class="field"><span>Đơn vị / Công ty</span><input id="company" placeholder="Công ty TNHH ..."></label>
-    <label class="field"><span>Địa chỉ</span><input id="address" placeholder="Địa chỉ khách hàng"></label>
+
+    <h3>Đơn vị báo giá</h3>
+    <label class="field"><span>Công ty</span><input id="sellerCompany" value="CÔNG TY TNHH VIỄN THÔNG VNS"></label>
+    <label class="field"><span>Địa chỉ</span><input id="sellerAddress" value="B26/19T Đường Cây Cám, Ấp 2, Xã Tân Vĩnh Lộc, TP Hồ Chí Minh, Việt Nam"></label>
+    <label class="field"><span>Email</span><input id="sellerEmail" placeholder="email@congty.vn"></label>
     <div class="row2">
-      <label class="field"><span>Điện thoại</span><input id="phone" placeholder="09xx.xxx.xxx"></label>
-      <label class="field"><span>Email</span><input id="email" placeholder="email@..."></label>
+      <label class="field"><span>Người lập báo giá</span><input id="creator" placeholder="Họ tên người lập"></label>
+      <label class="field"><span>SĐT liên hệ</span><input id="sellerPhone" placeholder="09xx.xxx.xxx"></label>
+    </div>
+
+    <h3>Thông tin khách hàng</h3>
+    <label class="field"><span>Tên khách hàng</span><input id="customer" placeholder="Nguyễn Văn A"></label>
+    <label class="field"><span>Công ty khách hàng</span><input id="company" placeholder="Công ty TNHH ..."></label>
+    <label class="field"><span>Địa chỉ khách hàng</span><input id="address" placeholder="Địa chỉ khách hàng"></label>
+    <div class="row2">
+      <label class="field"><span>Điện thoại KH</span><input id="phone" placeholder="09xx.xxx.xxx"></label>
+      <label class="field"><span>Email KH</span><input id="email" placeholder="email@..."></label>
     </div>
 
     <h3>Điều kiện thương mại</h3>
@@ -135,8 +148,7 @@
     <label class="field"><span>Bảo hành</span><input id="warrantyText" value="Theo chính sách bảo hành của nhà sản xuất"></label>
     <label class="field"><span>Lắp đặt</span><input id="install" value="Báo giá chưa bao gồm công lắp đặt; sẽ báo giá riêng sau khảo sát"></label>
     <label class="field"><span>Ghi chú thêm cho khách</span><textarea id="notes" placeholder="Mỗi dòng là một nội dung..."></textarea></label>
-    <label class="field"><span>Người lập báo giá</span><input id="creator" placeholder="Họ tên người lập"></label>
-    <label class="field"><span>Địa điểm lập báo giá</span><input id="place" placeholder="Hà Nội"></label>
+    <label class="field"><span>Địa điểm lập báo giá</span><input id="place" value="TP Hồ Chí Minh"></label>
     <button class="btn light small" id="resetForm">Đặt lại thông tin</button>
     <p class="hint" style="margin-top:14px;line-height:1.5">Thông tin được lưu tự động trên trình duyệt. File báo giá sẽ lưu vào thư mục Tải xuống (Downloads).</p>
   </aside>
@@ -199,7 +211,12 @@ const $ = id => document.getElementById(id);
 const fmt = n => Number(n || 0).toLocaleString('vi-VN');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-const FORM_IDS = ['quoteNo','quoteDate','customer','company','address','phone','email','discount','vat','validity','payment','delivery','warrantyText','notes','creator','install','place'];
+const FORM_IDS = ['quoteNo','quoteDate','sellerCompany','sellerAddress','sellerEmail','sellerPhone','creator','customer','company','address','phone','email','discount','vat','validity','payment','delivery','warrantyText','notes','install','place'];
+const SELLER_DEFAULT = {
+  company: 'CÔNG TY TNHH VIỄN THÔNG VNS',
+  address: 'B26/19T Đường Cây Cám, Ấp 2, Xã Tân Vĩnh Lộc, TP Hồ Chí Minh, Việt Nam',
+  place: 'TP Hồ Chí Minh'
+};
 let catalog = [];
 let selected = {};
 let activeGroup = 'Tất cả';
@@ -275,12 +292,17 @@ function loadForm(){
   let o = {}; try { o = JSON.parse(localStorage.getItem('baogia_form') || '{}'); } catch(e){}
   FORM_IDS.forEach(id => { if (o[id] != null && o[id] !== '') $(id).value = o[id]; });
   if (!$('quoteDate').value) $('quoteDate').value = todayStr();
-  if (!$('place').value) $('place').value = 'Hà Nội';
+  if (!$('sellerCompany').value) $('sellerCompany').value = SELLER_DEFAULT.company;
+  if (!$('sellerAddress').value) $('sellerAddress').value = SELLER_DEFAULT.address;
+  if (!$('place').value) $('place').value = SELLER_DEFAULT.place;
   FORM_IDS.forEach(id => $(id).addEventListener('input', () => { saveForm(); if (['discount','vat'].includes(id)) recalc(); }));
 }
 $('resetForm').onclick = () => {
   FORM_IDS.forEach(id => $(id).value = '');
   $('quoteDate').value = todayStr(); $('discount').value = 0; $('vat').value = 0;
+  $('sellerCompany').value = SELLER_DEFAULT.company;
+  $('sellerAddress').value = SELLER_DEFAULT.address;
+  $('place').value = SELLER_DEFAULT.place;
   $('validity').value = '07 ngày kể từ ngày lập';
   $('payment').value = 'Thanh toán 100% khi giao hàng';
   $('delivery').value = 'Trong vòng 03 ngày làm việc';
@@ -404,7 +426,11 @@ function quoteData(){
   return {
     so: $('quoteNo').value || 'BGCCTV-2026-001',
     date: d + '/' + m + '/' + y,
-    place: $('place').value || 'Hà Nội',
+    place: $('place').value || SELLER_DEFAULT.place,
+    sellerCompany: $('sellerCompany').value || SELLER_DEFAULT.company,
+    sellerAddress: $('sellerAddress').value || SELLER_DEFAULT.address,
+    sellerPhone: $('sellerPhone').value,
+    sellerEmail: $('sellerEmail').value,
     customer: $('customer').value, company: $('company').value, address: $('address').value,
     phone: $('phone').value, email: $('email').value,
     discountPct: Number($('discount').value) || 0, vatPct: Number($('vat').value) || 0,
@@ -450,7 +476,18 @@ function exportExcel(){
   const money = {numFmt:'#,##0'};
   const italic = {font:{name:'Times New Roman',sz:10,italic:true}};
 
-  let r = addRow(); mergeRow(r,0,7,'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',Object.assign({},centerBold,noBorder));
+  const sellerName = {font:{name:'Times New Roman',sz:14,bold:true,color:{rgb:'FF1F4E79'}},alignment:{horizontal:'center',vertical:'center'}};
+  const sellerLine = {font:{name:'Times New Roman',sz:10},alignment:{horizontal:'center',vertical:'center'}};
+  let r = addRow(); mergeRow(r,0,7,d.sellerCompany,Object.assign({},sellerName,noBorder));
+  r = addRow(); mergeRow(r,0,7,'Địa chỉ: ' + d.sellerAddress,Object.assign({},sellerLine,noBorder));
+  const sellerContact = [];
+  if (d.sellerPhone) sellerContact.push('Điện thoại: ' + d.sellerPhone);
+  if (d.sellerEmail) sellerContact.push('Email: ' + d.sellerEmail);
+  if (sellerContact.length){
+    r = addRow(); mergeRow(r,0,7,sellerContact.join('  |  '),Object.assign({},sellerLine,noBorder));
+  }
+  addRow();
+  r = addRow(); mergeRow(r,0,7,'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',Object.assign({},centerBold,noBorder));
   r = addRow(); mergeRow(r,0,7,'Độc lập - Tự do - Hạnh phúc',Object.assign({},centerBold,noBorder));
   r = addRow(); mergeRow(r,0,7,'---o0o---',Object.assign({},center,noBorder));
   addRow();
@@ -463,10 +500,10 @@ function exportExcel(){
     mergeRow(r,0,1,label,bold); mergeRow(r,2,7,value,{});
   }
   info('Khách hàng:', d.customer);
-  info('Đơn vị:', d.company);
-  info('Địa chỉ:', d.address);
-  info('Điện thoại:', d.phone);
-  info('Email:', d.email);
+  info('Công ty KH:', d.company);
+  info('Địa chỉ KH:', d.address);
+  info('Điện thoại KH:', d.phone);
+  info('Email KH:', d.email);
   info('Người lập:', d.creator);
   addRow();
   r = addRow();
@@ -505,6 +542,10 @@ function exportExcel(){
   r = addRow();
   mergeRow(r,0,3,'KHÁCH HÀNG\n(Ký, ghi rõ họ tên)',Object.assign({},centerBold,noBorder));
   mergeRow(r,4,7,'NGƯỜI LẬP BÁO GIÁ\n(Ký, ghi rõ họ tên)',Object.assign({},centerBold,noBorder));
+  if (d.creator || d.sellerPhone){
+    r = addRow();
+    mergeRow(r,4,7,(d.creator || '') + (d.sellerPhone ? '\nĐT: ' + d.sellerPhone : ''),Object.assign({},center,noBorder));
+  }
 
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws['!merges'] = merges;
@@ -534,24 +575,30 @@ function exportPDF(){
     const content = Array.isArray(txt) ? txt : String(txt);
     doc.text(content, x, y, align ? {align:align} : {});
   }
-  T('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', W/2, 45, 12, true, 'center');
-  T('Độc lập - Tự do - Hạnh phúc', W/2, 61, 12, true, 'center');
-  T('---o0o---', W/2, 77, 11, false, 'center');
-  T('BÁO GIÁ THIẾT BỊ CAMERA QUAN SÁT (CCTV)', W/2, 108, 17, true, 'center');
-  T('Số: ' + d.so, W/2, 126, 10, false, 'center');
-  T(d.place + ', ngày ' + d.date, RIGHT, 146, 10, false, 'right');
+  T(d.sellerCompany, W/2, 32, 13, true, 'center');
+  T('Địa chỉ: ' + d.sellerAddress, W/2, 46, 9, false, 'center');
+  const sellerContact = [];
+  if (d.sellerPhone) sellerContact.push('ĐT: ' + d.sellerPhone);
+  if (d.sellerEmail) sellerContact.push('Email: ' + d.sellerEmail);
+  if (sellerContact.length) T(sellerContact.join('  |  '), W/2, 59, 9, false, 'center');
+  T('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', W/2, 84, 12, true, 'center');
+  T('Độc lập - Tự do - Hạnh phúc', W/2, 99, 12, true, 'center');
+  T('---o0o---', W/2, 113, 11, false, 'center');
+  T('BÁO GIÁ THIẾT BỊ CAMERA QUAN SÁT (CCTV)', W/2, 144, 17, true, 'center');
+  T('Số: ' + d.so, W/2, 162, 10, false, 'center');
+  T(d.place + ', ngày ' + d.date, RIGHT, 182, 10, false, 'right');
 
-  let y = 172;
+  let y = 208;
   function line(label, value){
     T(label, M, y, 10.5, true);
     T(value, M + 92, y, 10.5, false);
     y += 17;
   }
   line('Khách hàng:', d.customer);
-  line('Đơn vị:', d.company);
-  line('Địa chỉ:', d.address);
-  line('Điện thoại:', d.phone);
-  line('Email:', d.email);
+  line('Công ty KH:', d.company);
+  line('Địa chỉ KH:', d.address);
+  line('Điện thoại KH:', d.phone);
+  line('Email KH:', d.email);
   line('Người lập:', d.creator);
 
   doc.autoTable({
@@ -619,13 +666,20 @@ function exportPDF(){
 function renderPreview(){
   if (!checkData()) return;
   const d = quoteData();
+  const sellerContact = [];
+  if (d.sellerPhone) sellerContact.push('Điện thoại: ' + esc(d.sellerPhone));
+  if (d.sellerEmail) sellerContact.push('Email: ' + esc(d.sellerEmail));
   let html =
+    '<div class="seller"><div class="seller-name">' + esc(d.sellerCompany) + '</div>' +
+    '<div>Địa chỉ: ' + esc(d.sellerAddress) + '</div>' +
+    (sellerContact.length ? '<div>' + sellerContact.join(' &nbsp;|&nbsp; ') + '</div>' : '') +
+    '</div>' +
     '<div class="center">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>Độc lập - Tự do - Hạnh phúc<br>---o0o---</div>' +
     '<h1>BÁO GIÁ THIẾT BỊ CAMERA QUAN SÁT (CCTV)</h1><div class="center">Số: ' + esc(d.so) + '</div>' +
     '<div style="text-align:right;margin:10px 0 18px">' + esc(d.place) + ', ngày ' + esc(d.date) + '</div>' +
-    '<div><b>Khách hàng:</b> ' + esc(d.customer) + ' &nbsp;&nbsp; <b>Đơn vị:</b> ' + esc(d.company) + '</div>' +
-    '<div><b>Địa chỉ:</b> ' + esc(d.address) + ' &nbsp;&nbsp; <b>Điện thoại:</b> ' + esc(d.phone) + '</div>' +
-    '<div><b>Email:</b> ' + esc(d.email) + ' &nbsp;&nbsp; <b>Người lập:</b> ' + esc(d.creator) + '</div>' +
+    '<div><b>Khách hàng:</b> ' + esc(d.customer) + ' &nbsp;&nbsp; <b>Công ty KH:</b> ' + esc(d.company) + '</div>' +
+    '<div><b>Địa chỉ KH:</b> ' + esc(d.address) + ' &nbsp;&nbsp; <b>Điện thoại KH:</b> ' + esc(d.phone) + '</div>' +
+    '<div><b>Email KH:</b> ' + esc(d.email) + ' &nbsp;&nbsp; <b>Người lập:</b> ' + esc(d.creator) + '</div>' +
     '<table><thead><tr><th>STT</th><th>Tên thiết bị</th><th>Model</th><th>Tình trạng</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th><th>BH</th></tr></thead><tbody>';
   d.items.forEach((it,i) => {
     html += '<tr><td style="text-align:center">' + (i+1) + '</td><td>' + esc(it.ten) + '</td><td>' + esc(it.model || it.ma) + '</td><td>' + esc(it.tinhtrang) + '</td><td style="text-align:center">' + it.qty + '</td><td class="num">' + fmt(it.price) + '</td><td class="num">' + fmt(it.amount) + '</td><td style="text-align:center">' + it.bh + 'th</td></tr>';
@@ -639,7 +693,9 @@ function renderPreview(){
   html += '<div style="margin-top:18px"><b>ĐIỀU KIỆN BÁO GIÁ</b><br>' +
     'Hiệu lực báo giá: ' + esc(d.validity) + '<br>Thanh toán: ' + esc(d.payment) + '<br>Giao hàng: ' + esc(d.delivery) + '<br>Bảo hành: ' + esc(d.warranty) + '<br>Lắp đặt: ' + esc(d.install) + '<br>' +
     d.notes.map(n => '• ' + esc(n)).join('<br>') + '</div>';
-  html += '<div class="sign"><div><b>KHÁCH HÀNG</b><br>(Ký, ghi rõ họ tên)</div><div><b>NGƯỜI LẬP BÁO GIÁ</b><br>(Ký, ghi rõ họ tên)</div></div>';
+  const creatorLine = (d.creator ? '<br><br><b>' + esc(d.creator) + '</b>' : '') +
+    (d.sellerPhone ? '<br>ĐT: ' + esc(d.sellerPhone) : '');
+  html += '<div class="sign"><div><b>KHÁCH HÀNG</b><br>(Ký, ghi rõ họ tên)</div><div><b>NGƯỜI LẬP BÁO GIÁ</b><br>(Ký, ghi rõ họ tên)' + creatorLine + '</div></div>';
   $('previewDoc').innerHTML = html;
   $('modal').classList.remove('hidden');
 }

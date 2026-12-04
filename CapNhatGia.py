@@ -48,6 +48,9 @@ BASE_HEADERS = [
 ]
 EXTRA_HEADERS = ["Giá web (VNĐ)", "Tồn kho", "Link web", "Cập nhật lúc"]
 
+# Các nhóm giữ giá nhập tay, không lấy giá online.
+MANUAL_GROUPS = {"ổ cứng", "o cung", "hdd", "hard drive", "ổ cứng di động"}
+
 MOBILE_CSS = """
   @media(max-width:700px){
     .main{padding:12px 12px 180px}
@@ -372,8 +375,10 @@ def write_report(results, stamp, dry_run, changed, not_found, hidden, errors, ex
     lines.append("Chế độ: " + ("CHẠY THỬ (không ghi file)" if dry_run else "CẬP NHẬT THẬT"))
     lines.append("")
     lines.append("TÓM TẮT")
+    manual = sum(1 for r in results if r.get("status") == "manual")
     lines.append("  - Cập nhật giá : %d" % changed)
     lines.append("  - Giá ẩn/Liên hệ: %d" % hidden)
+    lines.append("  - Giữ giá nhập tay (Ổ cứng): %d" % manual)
     lines.append("  - Chưa có trong danh mục: %d" % extra)
     lines.append("  - Không tìm thấy : %d" % not_found)
     lines.append("  - Lỗi mạng      : %d" % errors)
@@ -400,6 +405,8 @@ def write_report(results, stamp, dry_run, changed, not_found, hidden, errors, ex
                 lines.append("    Link    : " + r["permalink"])
             if r.get("note"):
                 lines.append("    Ghi chú : " + r["note"])
+        elif r["status"] == "manual":
+            lines.append("    GIỮ GIÁ NHẬP TAY: " + r.get("note", ""))
         elif r["status"] == "not_found":
             lines.append("    KHÔNG TÌM THẤY mã này trên web.")
         else:
@@ -470,6 +477,19 @@ def main():
     changed = not_found = hidden = errors = extra = 0
 
     for i, sku in enumerate(skus, start=1):
+        row = model_map.get(sku.strip().lower())
+        if row is not None:
+            group = str(ws.cell(row, cols["Nhóm"]).value or "").strip().lower()
+            if group in MANUAL_GROUPS:
+                log("[%d/%d] Bỏ qua: %s (nhóm Ổ cứng - giữ giá nhập tay)" % (i, len(skus), sku))
+                results.append({
+                    "sku": sku,
+                    "status": "manual",
+                    "note": "Nhóm Ổ cứng: giữ nguyên giá nhập tay, không lấy giá online.",
+                    "row": row,
+                })
+                continue
+
         log("[%d/%d] Đang tra: %s" % (i, len(skus), sku))
         try:
             info = fetch_price(sku)
@@ -481,7 +501,6 @@ def main():
             time.sleep(0.3)
             continue
 
-        row = model_map.get(sku.strip().lower())
         info["row"] = row
 
         if info["status"] == "not_found":

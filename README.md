@@ -4,6 +4,9 @@
 
 Bản web của tool báo giá camera quan sát (CCTV), chạy được trên máy tính và điện thoại.
 
+**Đơn vị báo giá:** CÔNG TY TNHH VIỄN THÔNG VNS  
+**Địa chỉ:** B26/19T Đường Cây Cám, Ấp 2, Xã Tân Vĩnh Lộc, TP Hồ Chí Minh, Việt Nam
+
 ## Thành phần
 
 - `index.html` - giao diện tool
@@ -19,6 +22,7 @@ Bản web của tool báo giá camera quan sát (CCTV), chạy được trên m�
 - Sửa `TheoDoiGia.txt`, mỗi dòng 1 mã (trùng cột **Model** trong Excel).
 - GitHub Actions tự chạy lúc **08:00 giờ Việt Nam**.
 - Chạy tay: tab **Actions** → **Cap nhat gia CCTV** → **Run workflow**.
+- **Nhóm "Ổ cứng" giữ giá nhập tay**, không tự cập nhật giá online.
 
 ## Thêm / sửa sản phẩm
 

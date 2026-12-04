@@ -64,6 +64,7 @@ MOBILE_CSS = """
     .exportbar{width:100%}
     .exportbar .btn{flex:1;padding:9px 6px;font-size:12px}
     .modal{padding:0}
+    .modal-card{margin:0;max-width:none;min-height:100vh;border-radius:0;padding:16px}
     .modal-bar{margin:0;border-radius:0}
     .a4{padding:22px 16px;min-height:0;font-size:12px}
     .a4 table{font-size:9.5px}

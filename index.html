@@ -84,6 +84,15 @@
   .a4 .sign-name{font-weight:bold}
   .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#22303c;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:99;opacity:0;transition:.25s;pointer-events:none}
   .toast.show{opacity:1;bottom:110px}
+  .modal-card{background:#fff;max-width:480px;margin:40px auto;border-radius:10px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .modal-card h3{margin:0 0 14px;font-size:16px;color:var(--primary)}
+  .modal-card .check-line{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text);margin:12px 0 2px;font-weight:600}
+  .modal-card .check-line input{width:auto;margin:0}
+  .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+  .card.custom{border-style:dashed;background:#fffdf7}
+  .custom-tools{margin-top:8px;display:flex;justify-content:flex-end;gap:10px}
+  .linkbtn{border:0;background:none;color:var(--muted);font-size:11px;cursor:pointer;padding:0;text-decoration:underline}
+  .linkbtn:hover{color:#c0392b}
   @media(max-width:900px){.layout{grid-template-columns:1fr}.panel{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.bottom{left:0}}
   @media print{
     body *{visibility:hidden !important}
@@ -106,6 +115,7 @@
     .exportbar{width:100%}
     .exportbar .btn{flex:1;padding:9px 6px;font-size:12px}
     .modal{padding:0}
+    .modal-card{margin:0;max-width:none;min-height:100vh;border-radius:0;padding:16px}
     .modal-bar{margin:0;border-radius:0}
     .a4{padding:22px 16px;min-height:0;font-size:12px}
     .a4 table{font-size:9.5px}
@@ -157,6 +167,7 @@
     <header>
       <h1>📹 Công cụ lập báo giá camera quan sát CCTV</h1>
       <div class="header-actions">
+        <button class="btn primary small" id="addCustomBtn">➕ Thêm thiết bị khác</button>
         <input type="file" id="catalogFile" accept=".xlsx,.xls" hidden>
         <button class="btn light small" id="chooseFile">📂 Chọn file danh mục</button>
         <a class="btn light small" href="DanhMuc_CCTV.xlsx" download style="text-decoration:none;display:inline-block">⬇ Tải danh mục mẫu</a>
@@ -198,6 +209,32 @@
   </div>
   <div class="a4" id="previewDoc"></div>
 </div>
+
+<div class="modal hidden" id="customModal">
+  <div class="modal-card">
+    <h3 id="customTitle">Thêm thiết bị ngoài danh mục</h3>
+    <label class="field"><span>Tên thiết bị *</span><input id="cTen" placeholder="Ví dụ: Camera IP 8MP ngoài trời"></label>
+    <div class="row2">
+      <label class="field"><span>Mã hàng</span><input id="cMa" placeholder="Để trống sẽ tự sinh"></label>
+      <label class="field"><span>Nhóm</span><input id="cNhom" placeholder="Tự nhập"></label>
+    </div>
+    <label class="field"><span>Model / thông số</span><input id="cModel" placeholder="Model hoặc mô tả ngắn"></label>
+    <div class="row2">
+      <label class="field"><span>Số lượng</span><input type="number" id="cQty" min="1" step="1" value="1"></label>
+      <label class="field"><span>Giá báo (đ)</span><input type="number" id="cGia" min="0" step="1000" value="0"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>Bảo hành (tháng)</span><input type="number" id="cBh" min="0" step="1" value="12"></label>
+      <label class="field"><span>Tình trạng</span><input id="cTinhTrang" value="Mới"></label>
+    </div>
+    <label class="field"><span>Ghi chú</span><input id="cGhiChu" placeholder="Không bắt buộc"></label>
+    <label class="check-line"><input type="checkbox" id="cLuu" checked> Lưu lại cho lần báo giá sau</label>
+    <div class="modal-actions">
+      <button class="btn light" id="cCancel">Hủy</button>
+      <button class="btn primary" id="cSave">Thêm vào báo giá</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script src="lib/xlsx.full.min.js"></script>
@@ -220,6 +257,22 @@ const SELLER_DEFAULT = {
 let catalog = [];
 let selected = {};
 let activeGroup = 'Tất cả';
+const CUSTOM_KEY = 'baogia_custom_v1';
+let editingCustomId = null;
+let editingCustomSelected = false;
+
+function loadCustoms(){
+  try {
+    const a = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+    return Array.isArray(a) ? a.filter(x => x && x.id && x.ten) : [];
+  } catch(e){ return []; }
+}
+function saveCustoms(){
+  try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(catalog.filter(x => x.custom && x.persist))); } catch(e){}
+}
+function mergeCustoms(){
+  loadCustoms().forEach(c => { if (!catalog.some(x => x.id === c.id)) catalog.push(c); });
+}
 
 function toast(msg){
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
@@ -254,13 +307,14 @@ function normalizeRows(rows){
 
 function loadDefault(){
   catalog = normalizeRows(window.DEFAULT_CATALOG || []);
+  mergeCustoms();
   selected = {};
   renderGroups(); renderCatalog(); recalc();
 }
 function loadFromRows(rows){
   const c = normalizeRows(rows);
   if (!c.length){ toast('Không đọc được dữ liệu. Kiểm tra lại file Excel.'); return; }
-  catalog = c; selected = {};
+  catalog = c; mergeCustoms(); selected = {};
   renderGroups(); renderCatalog(); recalc();
   toast('Đã nạp ' + c.length + ' thiết bị từ file danh mục.');
 }
@@ -332,13 +386,15 @@ function renderCatalog(){
     const s = selected[x.id];
     const q = s ? s.qty : 1, p = s ? s.price : x.gia;
     const isHot = /★\s*HOT/i.test(x.ghichu || '');
-    return '<div class="card ' + (s ? 'selected' : '') + (isHot ? ' hot' : '') + '" data-id="' + esc(x.id) + '">' +
+    return '<div class="card ' + (s ? 'selected' : '') + (isHot ? ' hot' : '') + (x.custom ? ' custom' : '') + '" data-id="' + esc(x.id) + '">' +
       '<div class="card-top"><label class="pick"><input type="checkbox" class="chk" data-id="' + esc(x.id) + '" ' + (s ? 'checked' : '') + '><span class="code">' + esc(x.ma) + '</span><span class="tag">' + esc(x.nhom) + '</span></label><span class="warranty">BH ' + x.bh + 'th</span></div>' +
       '<div class="name">' + esc(x.ten) + '</div>' +
       '<div class="meta">' + esc(x.model) + (x.tinhtrang ? ' • ' + esc(x.tinhtrang) : '') + (x.ghichu ? '<br>' + esc(x.ghichu) : '') + '</div>' +
       '<div class="card-bottom"><span class="price">' + fmt(x.gia) + ' đ</span>' +
       '<label><span class="mini">SL</span><input type="number" class="qty" min="1" step="1" value="' + q + '" data-id="' + esc(x.id) + '"></label>' +
-      '<label><span class="mini">Giá báo</span><input type="number" class="pinput" min="0" step="1000" value="' + p + '" data-id="' + esc(x.id) + '"></label></div></div>';
+      '<label><span class="mini">Giá báo</span><input type="number" class="pinput" min="0" step="1000" value="' + p + '" data-id="' + esc(x.id) + '"></label></div>' +
+      (x.custom ? '<div class="custom-tools"><button type="button" class="linkbtn" data-edit="' + esc(x.id) + '">Sửa</button><button type="button" class="linkbtn" data-del="' + esc(x.id) + '">Xoá</button></div>' : '') +
+      '</div>';
   }).join('');
 }
 $('search').addEventListener('input', renderCatalog);
@@ -355,6 +411,86 @@ $('catalog').addEventListener('input', e => {
   if (e.target.classList.contains('qty')) selected[id].qty = Math.max(1, parseInt(e.target.value) || 1);
   if (e.target.classList.contains('pinput')) selected[id].price = Math.max(0, Number(e.target.value) || 0);
   recalc();
+});
+
+/* ===================== THIẾT BỊ TỰ NHẬP ===================== */
+function openCustom(item){
+  editingCustomId = item ? item.id : null;
+  editingCustomSelected = !!(item && selected[item.id]);
+  $('cTen').value = item ? item.ten : '';
+  $('cMa').value = item ? item.ma : '';
+  $('cNhom').value = item ? item.nhom : '';
+  $('cModel').value = item ? item.model : '';
+  $('cQty').value = item && selected[item.id] ? selected[item.id].qty : 1;
+  $('cGia').value = item ? item.gia : 0;
+  $('cBh').value = item ? item.bh : 12;
+  $('cTinhTrang').value = item ? item.tinhtrang : 'Mới';
+  $('cGhiChu').value = item ? item.ghichu : '';
+  $('cLuu').checked = item ? !!item.persist : true;
+  $('customTitle').textContent = item ? 'Sửa thiết bị tự nhập' : 'Thêm thiết bị ngoài danh mục';
+  $('cSave').textContent = item ? 'Lưu thay đổi' : 'Thêm vào báo giá';
+  $('customModal').classList.remove('hidden');
+  setTimeout(() => $('cTen').focus(), 50);
+}
+function closeCustom(){ $('customModal').classList.add('hidden'); editingCustomId = null; editingCustomSelected = false; }
+
+$('addCustomBtn').onclick = () => openCustom(null);
+$('cCancel').onclick = closeCustom;
+$('customModal').addEventListener('click', e => { if (e.target.id === 'customModal') closeCustom(); });
+$('customModal').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox'){ e.preventDefault(); $('cSave').click(); }
+});
+$('cSave').onclick = () => {
+  const ten = $('cTen').value.trim();
+  if (!ten){ toast('Vui lòng nhập tên thiết bị.'); $('cTen').focus(); return; }
+  const qty = Math.max(1, parseInt($('cQty').value) || 1);
+  const data = {
+    ten: ten,
+    ma: $('cMa').value.trim(),
+    nhom: $('cNhom').value.trim() || 'Tự nhập',
+    model: $('cModel').value.trim(),
+    gia: Math.max(0, Number($('cGia').value) || 0),
+    bh: Math.max(0, parseInt($('cBh').value) || 0),
+    tinhtrang: $('cTinhTrang').value.trim() || 'Mới',
+    ghichu: $('cGhiChu').value.trim(),
+    persist: $('cLuu').checked
+  };
+  const wasEditing = !!editingCustomId;
+  let id = editingCustomId;
+  if (id){
+    const it = catalog.find(x => x.id === id);
+    if (it) Object.assign(it, data);
+    if (editingCustomSelected) selected[id] = {qty: qty, price: data.gia};
+  } else {
+    id = 'TU#' + Date.now();
+    if (!data.ma){
+      let n = 0;
+      catalog.forEach(x => { if (x.custom){ const m = String(x.ma || '').match(/(\d+)$/); if (m) n = Math.max(n, parseInt(m[1], 10)); } });
+      data.ma = 'TU-' + String(n + 1).padStart(3, '0');
+    }
+    catalog.push(Object.assign({id: id, custom: true}, data));
+    selected[id] = {qty: qty, price: data.gia};
+  }
+  saveCustoms();
+  closeCustom();
+  activeGroup = 'Tất cả'; $('search').value = '';
+  renderGroups(); renderCatalog(); recalc();
+  toast(wasEditing ? 'Đã cập nhật thiết bị tự nhập.' : 'Đã thêm thiết bị vào báo giá.');
+};
+$('catalog').addEventListener('click', e => {
+  const delId = e.target.dataset.del, editId = e.target.dataset.edit;
+  if (editId){
+    const it = catalog.find(x => x.id === editId);
+    if (it) openCustom(it);
+    return;
+  }
+  if (!delId) return;
+  if (!confirm('Xoá dòng tự nhập này khỏi danh mục?')) return;
+  catalog = catalog.filter(x => x.id !== delId);
+  delete selected[delId];
+  saveCustoms();
+  renderGroups(); renderCatalog(); recalc();
+  toast('Đã xoá dòng tự nhập.');
 });
 
 /* ===================== TÍNH TIỀN & DOC SO ===================== */

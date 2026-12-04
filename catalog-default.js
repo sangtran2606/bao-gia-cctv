@@ -332,22 +332,22 @@ window.DEFAULT_CATALOG = [
   [
     "NET-004",
     "Thiết bị mạng",
-    "Switch PoE 5 cổng TP-Link TL-MS110P",
-    "TL-MS110P",
-    0,
+    "Switch để bàn 5 cổng 10/100M TP-Link MS110P (PoE)",
+    "MS110P",
+    599000,
     24,
     "Mới",
-    "★ HAY BÁN | CẦN NHẬP GIÁ (không thấy trên vuhoangtelecom)"
+    "★ HOT | Switch 5 cổng 10/100M, 4 cổng PoE"
   ],
   [
     "NET-005",
     "Thiết bị mạng",
-    "Switch PoE 6 cổng TP-Link TL-MS106LP",
-    "TL-MS106LP",
-    0,
+    "Switch để bàn 6 cổng 10/100M TP-Link MS106LP (PoE)",
+    "MS106LP",
+    429000,
     24,
     "Mới",
-    "★ HAY BÁN | CẦN NHẬP GIÁ (không thấy trên vuhoangtelecom)"
+    "★ HOT | Switch 6 cổng 10/100M, 4 cổng PoE"
   ],
   [
     "NET-006",
@@ -357,7 +357,7 @@ window.DEFAULT_CATALOG = [
     5700000,
     24,
     "Mới",
-    "★ HAY BÁN | 16 PoE + 2 uplink, Smart Managed"
+    "★ HOT | 16 PoE + 2 uplink, Smart Managed"
   ],
   [
     "NET-007",
@@ -367,7 +367,7 @@ window.DEFAULT_CATALOG = [
     3655000,
     24,
     "Mới",
-    "★ HAY BÁN | 16 PoE, Smart Managed"
+    "★ HOT | 16 PoE, Smart Managed"
   ],
   [
     "NET-008",
@@ -377,7 +377,7 @@ window.DEFAULT_CATALOG = [
     1150000,
     24,
     "Mới",
-    "★ HAY BÁN | 8 PoE, Smart Managed"
+    "★ HOT | 8 PoE, Smart Managed"
   ],
   [
     "NET-009",
@@ -387,7 +387,7 @@ window.DEFAULT_CATALOG = [
     1375000,
     24,
     "Mới",
-    "★ HAY BÁN | 8 PoE"
+    "★ HOT | 8 PoE"
   ],
   [
     "NET-010",
@@ -397,7 +397,7 @@ window.DEFAULT_CATALOG = [
     810000,
     24,
     "Mới",
-    "★ HAY BÁN | 4 PoE, Smart Managed"
+    "★ HOT | 4 PoE, Smart Managed"
   ],
   [
     "NET-011",
@@ -407,7 +407,7 @@ window.DEFAULT_CATALOG = [
     760000,
     24,
     "Mới",
-    "★ HAY BÁN | 4 PoE"
+    "★ HOT | 4 PoE"
   ],
   [
     "NVR-006",
@@ -417,7 +417,7 @@ window.DEFAULT_CATALOG = [
     0,
     24,
     "Mới",
-    "★ HAY BÁN | CẦN NHẬP GIÁ (không thấy trên vuhoangtelecom)"
+    "★ HOT | CẦN NHẬP GIÁ (không thấy trên vuhoangtelecom)"
   ],
   [
     "NVR-007",
@@ -427,7 +427,7 @@ window.DEFAULT_CATALOG = [
     2990000,
     24,
     "Mới",
-    "★ HAY BÁN | 16 kênh IP, AcuSense"
+    "★ HOT | 16 kênh IP, AcuSense"
   ],
   [
     "NVR-008",
@@ -437,7 +437,7 @@ window.DEFAULT_CATALOG = [
     2520000,
     24,
     "Mới",
-    "★ HAY BÁN | 8 kênh IP, AcuSense"
+    "★ HOT | 8 kênh IP, AcuSense"
   ],
   [
     "NVR-009",
@@ -447,7 +447,7 @@ window.DEFAULT_CATALOG = [
     2200000,
     24,
     "Mới",
-    "★ HAY BÁN | 4 kênh IP, AcuSense"
+    "★ HOT | 4 kênh IP, AcuSense"
   ],
   [
     "NVR-010",
@@ -457,7 +457,7 @@ window.DEFAULT_CATALOG = [
     1190000,
     24,
     "Mới",
-    "★ HAY BÁN | 8 kênh IP, H.265+"
+    "★ HOT | 8 kênh IP, H.265+"
   ],
   [
     "NVR-011",
@@ -467,7 +467,7 @@ window.DEFAULT_CATALOG = [
     1090000,
     24,
     "Mới",
-    "★ HAY BÁN | 4 kênh IP, H.265+"
+    "★ HOT | 4 kênh IP, H.265+"
   ],
   [
     "IP-011",
@@ -477,7 +477,7 @@ window.DEFAULT_CATALOG = [
     1555000,
     24,
     "Mới",
-    "★ HAY BÁN | Dome 4MP, mic, đèn sáng"
+    "★ HOT | Dome 4MP, mic, đèn sáng"
   ],
   [
     "IP-012",
@@ -487,7 +487,7 @@ window.DEFAULT_CATALOG = [
     1485000,
     24,
     "Mới",
-    "★ HAY BÁN | Turret 4MP, mic, đèn sáng"
+    "★ HOT | Turret 4MP, mic, đèn sáng"
   ],
   [
     "IP-013",
@@ -497,7 +497,7 @@ window.DEFAULT_CATALOG = [
     1485000,
     24,
     "Mới",
-    "★ HAY BÁN | Bullet 4MP, mic, đèn sáng"
+    "★ HOT | Bullet 4MP, mic, đèn sáng"
   ],
   [
     "IP-014",
@@ -507,7 +507,7 @@ window.DEFAULT_CATALOG = [
     839000,
     24,
     "Mới",
-    "★ HAY BÁN | Turret 2MP, mic, đèn sáng"
+    "★ HOT | Turret 2MP, mic, đèn sáng"
   ],
   [
     "IP-015",
@@ -517,7 +517,7 @@ window.DEFAULT_CATALOG = [
     875000,
     24,
     "Mới",
-    "★ HAY BÁN | Dome 2MP, mic, đèn sáng"
+    "★ HOT | Dome 2MP, mic, đèn sáng"
   ],
   [
     "IP-016",
@@ -527,17 +527,17 @@ window.DEFAULT_CATALOG = [
     845000,
     24,
     "Mới",
-    "★ HAY BÁN | Bullet 2MP, mic, đèn sáng"
+    "★ HOT | Bullet 2MP, mic, đèn sáng"
   ],
   [
     "NET-012",
     "Thiết bị mạng",
-    "Switch PoE 8 cổng Dahua DH-CS4010-8ET2GT-60",
-    "DH-CS4010-8ET2GT-60",
-    0,
+    "Switch PoE Cloud 10 port Dahua DH-CS4010-8ET-60",
+    "DH-CS4010-8ET-60",
+    890000,
     24,
     "Mới",
-    "★ HAY BÁN | CẦN NHẬP GIÁ (không thấy trên vuhoangtelecom)"
+    "★ HOT | 8 PoE + 2 uplink, Cloud"
   ],
   [
     "NET-013",
@@ -547,7 +547,7 @@ window.DEFAULT_CATALOG = [
     570000,
     24,
     "Mới",
-    "★ HAY BÁN | 4 PoE + 2 uplink"
+    "★ HOT | 4 PoE + 2 uplink"
   ],
   [
     "NVR-012",
@@ -557,7 +557,7 @@ window.DEFAULT_CATALOG = [
     4970000,
     24,
     "Mới",
-    "★ HAY BÁN | 32 kênh IP, 4K (mã bán: DHI-NVR4232-4KS3-VN)"
+    "★ HOT | 32 kênh IP, 4K (mã bán: DHI-NVR4232-4KS3-VN)"
   ],
   [
     "NVR-013",
@@ -567,7 +567,7 @@ window.DEFAULT_CATALOG = [
     3280000,
     24,
     "Mới",
-    "★ HAY BÁN | 16 kênh IP"
+    "★ HOT | 16 kênh IP"
   ],
   [
     "NVR-014",
@@ -577,7 +577,7 @@ window.DEFAULT_CATALOG = [
     2440000,
     24,
     "Mới",
-    "★ HAY BÁN | 16 kênh IP"
+    "★ HOT | 16 kênh IP"
   ],
   [
     "NVR-015",
@@ -587,7 +587,7 @@ window.DEFAULT_CATALOG = [
     2180000,
     24,
     "Mới",
-    "★ HAY BÁN | 8 kênh IP"
+    "★ HOT | 8 kênh IP"
   ],
   [
     "NVR-016",
@@ -597,7 +597,7 @@ window.DEFAULT_CATALOG = [
     1290000,
     24,
     "Mới",
-    "★ HAY BÁN | 8 kênh IP (mã bán: NVR1108HS-S3/H-VN)"
+    "★ HOT | 8 kênh IP (mã bán: NVR1108HS-S3/H-VN)"
   ],
   [
     "NVR-017",
@@ -607,7 +607,7 @@ window.DEFAULT_CATALOG = [
     750000,
     24,
     "Mới",
-    "★ HAY BÁN | 4 kênh IP"
+    "★ HOT | 4 kênh IP"
   ],
   [
     "IP-017",
@@ -617,7 +617,7 @@ window.DEFAULT_CATALOG = [
     800000,
     24,
     "Mới",
-    "★ HAY BÁN | Bullet 2MP, mic, đèn sáng (mã bán: DH-IPC-B1E29-A-IL-VN)"
+    "★ HOT | Bullet 2MP, mic, đèn sáng (mã bán: DH-IPC-B1E29-A-IL-VN)"
   ],
   [
     "IP-018",
@@ -627,7 +627,7 @@ window.DEFAULT_CATALOG = [
     875000,
     24,
     "Mới",
-    "★ HAY BÁN | Bullet 2MP, có mic, đèn sáng"
+    "★ HOT | Bullet 2MP, có mic, đèn sáng"
   ],
   [
     "IP-019",
@@ -637,7 +637,7 @@ window.DEFAULT_CATALOG = [
     889000,
     24,
     "Mới",
-    "★ HAY BÁN | Dome 2MP, có mic, đèn sáng"
+    "★ HOT | Dome 2MP, có mic, đèn sáng"
   ],
   [
     "IP-020",
@@ -647,7 +647,7 @@ window.DEFAULT_CATALOG = [
     700000,
     24,
     "Mới",
-    "★ HAY BÁN | Bullet 2MP"
+    "★ HOT | Bullet 2MP"
   ],
   [
     "IP-021",
@@ -657,6 +657,6 @@ window.DEFAULT_CATALOG = [
     700000,
     24,
     "Mới",
-    "★ HAY BÁN | Dome 2MP"
+    "★ HOT | Dome 2MP"
   ]
 ];

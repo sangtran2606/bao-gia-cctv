@@ -1,10 +1,11 @@
-﻿CẬP NHẬT GIÁ CCTV - 04/12/2026 22:29
+﻿CẬP NHẬT GIÁ CCTV - 05/12/2026 02:21
 Nguồn: https://vuhoangtelecom.vn/
 Chế độ: CẬP NHẬT THẬT
 
 TÓM TẮT
   - Cập nhật giá : 36
   - Giá ẩn/Liên hệ: 0
+  - Giữ giá nhập tay (Ổ cứng): 0
   - Chưa có trong danh mục: 0
   - Không tìm thấy : 1
   - Lỗi mạng      : 0
@@ -267,5 +268,5 @@ CHI TIẾT
     Link    : https://vuhoangtelecom.vn/san-pham/camera-dahua-dh-ipc-hdw1230t2-a/
 
 ------------------------------------------------------------------------------
-File danh mục: D:\Tool báo giá\DanhMuc_CCTV.xlsx
-File báo cáo: D:\Tool báo giá\BaoCao_CapNhat.txt
+File danh mục: /home/runner/work/bao-gia-cctv/bao-gia-cctv/DanhMuc_CCTV.xlsx
+File báo cáo: /home/runner/work/bao-gia-cctv/bao-gia-cctv/BaoCao_CapNhat.txt

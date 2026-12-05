@@ -345,10 +345,9 @@ function saveForm(){
 function loadForm(){
   let o = {}; try { o = JSON.parse(localStorage.getItem('baogia_form') || '{}'); } catch(e){}
   FORM_IDS.forEach(id => { if (o[id] != null && o[id] !== '') $(id).value = o[id]; });
-  const today = todayStr();
-  const lastOpen = localStorage.getItem('baogia_last_open');
-  if (lastOpen !== today) { $('quoteDate').value = today; localStorage.setItem('baogia_last_open', today); }
-  if (!$('quoteDate').value) $('quoteDate').value = today;
+  /* Ngày lập luôn là hôm nay khi mở tool; người dùng vẫn sửa được trong phiên làm việc. */
+  $('quoteDate').value = todayStr();
+  localStorage.removeItem('baogia_last_open');
   if (!$('sellerCompany').value) $('sellerCompany').value = SELLER_DEFAULT.company;
   if (!$('sellerAddress').value) $('sellerAddress').value = SELLER_DEFAULT.address;
   if (!$('place').value) $('place').value = SELLER_DEFAULT.place;

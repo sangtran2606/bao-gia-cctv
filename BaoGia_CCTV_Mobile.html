@@ -97,8 +97,8 @@
   @media(max-width:900px){.layout{grid-template-columns:1fr}.panel{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.bottom{left:0}}
   @media print{
     body *{visibility:hidden !important}
-    #previewDoc,#previewDoc *{visibility:visible !important}
-    #previewDoc{position:absolute;left:0;top:0;width:100%;box-shadow:none;margin:0;padding:30px 40px;min-height:0}
+    #previewDoc,#previewDoc *,#handoverPreviewDoc,#handoverPreviewDoc *{visibility:visible !important}
+    #previewDoc,#handoverPreviewDoc{position:absolute;left:0;top:0;width:100%;box-shadow:none;margin:0;padding:30px 40px;min-height:0}
     .modal-bar{display:none !important}
     .modal{position:static;background:#fff;padding:0}
     @page{size:A4;margin:0}
@@ -259,9 +259,22 @@
     <label class="check-line"><input type="checkbox" id="hShowValue" checked> Ghi tổng giá trị theo báo giá</label>
     <div class="modal-actions">
       <button class="btn light" id="hCancel">Hủy</button>
+      <button class="btn light" id="hPreview">👁 Xem trước</button>
       <button class="btn handover" id="hSave">Xuất PDF bàn giao</button>
     </div>
   </div>
+</div>
+
+<div class="modal hidden" id="handoverPreview">
+  <div class="modal-bar">
+    <strong>Xem trước biên bản bàn giao</strong>
+    <div>
+      <button class="btn primary small" id="hPrintBtn">🖨 In</button>
+      <button class="btn handover small" id="hPdfBtn">📦 Xuất PDF</button>
+      <button class="btn light small" id="hClosePreview">✕ Đóng</button>
+    </div>
+  </div>
+  <div class="a4" id="handoverPreviewDoc"></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1951,22 +1964,71 @@ function openHandover(){
   $('handoverModal').classList.remove('hidden');
 }
 
-function exportHandoverPDF(){
+function handoverData(){
   const d = quoteData();
-  if (!d.items.length){ toast('Bạn chưa chọn thiết bị nào.'); return; }
-  const so = $('hSo').value.trim() || ('BB-' + d.so);
   const dateRaw = $('hNgay').value || todayStr();
   const [yy, mm, dd] = dateRaw.split('-');
-  const dateText = dd + '/' + mm + '/' + yy;
-  const dateWords = 'ngày ' + dd + ' tháng ' + mm + ' năm ' + yy;
-  const giver = $('hGiver').value.trim();
-  const giverRole = $('hGiverRole').value.trim();
-  const receiver = $('hReceiver').value.trim() || d.customer;
-  const receiverRole = $('hReceiverRole').value.trim();
-  const condition = $('hCondition').value.trim();
-  const accessories = $('hAccessories').value.trim();
-  const note = $('hNote').value.trim();
-  const showValue = $('hShowValue').checked;
+  return {
+    d: d,
+    so: $('hSo').value.trim() || ('BB-' + d.so),
+    date: dd + '/' + mm + '/' + yy,
+    dateWords: 'ngày ' + dd + ' tháng ' + mm + ' năm ' + yy,
+    giver: $('hGiver').value.trim(),
+    giverRole: $('hGiverRole').value.trim(),
+    receiver: $('hReceiver').value.trim() || d.customer,
+    receiverRole: $('hReceiverRole').value.trim(),
+    condition: $('hCondition').value.trim(),
+    accessories: $('hAccessories').value.trim(),
+    note: $('hNote').value.trim(),
+    showValue: $('hShowValue').checked,
+    totalQty: d.items.reduce((s,it) => s + (Number(it.qty) || 0), 0)
+  };
+}
+
+function renderHandoverPreview(){
+  const h = handoverData(), d = h.d;
+  if (!d.items.length){ toast('Bạn chưa chọn thiết bị nào.'); return; }
+  let html =
+    '<div class="seller"><div class="seller-name">' + esc(d.sellerCompany) + '</div>' +
+    '<div>Địa chỉ: ' + esc(d.sellerAddress) + '</div></div>' +
+    '<h1>BIÊN BẢN BÀN GIAO THIẾT BỊ</h1><div class="center">Số: ' + esc(h.so) + '</div>' +
+    '<div style="margin:14px 0 4px">Hôm nay, ' + esc(h.dateWords) + ', tại ' + esc(d.place) + ', chúng tôi gồm:</div>' +
+    '<div>Căn cứ Báo giá số ' + esc(d.so) + ' ngày ' + esc(d.date) + '.</div>' +
+    '<div style="margin-top:14px"><b>BÊN GIAO (BÊN A): ' + esc(d.sellerCompany) + '</b></div>' +
+    '<div>Địa chỉ: ' + esc(d.sellerAddress) + '</div>' +
+    '<div>Đại diện: ' + esc(h.giver || '................................') + ' &nbsp;&nbsp; Chức vụ: ' + esc(h.giverRole) + '</div>' +
+    '<div>Điện thoại: ' + esc(d.sellerPhone || '................................') + '</div>' +
+    '<div style="margin-top:12px"><b>BÊN NHẬN (BÊN B): ' + esc(h.receiver) + '</b></div>' +
+    '<div>Địa chỉ: ' + esc(d.address || '................................') + '</div>' +
+    '<div>Đại diện: ' + esc(h.receiver) + ' &nbsp;&nbsp; Chức vụ: ' + esc(h.receiverRole) + '</div>' +
+    '<div>Điện thoại: ' + esc(d.phone || '................................') + '</div>' +
+    '<div style="margin-top:14px">Hai bên tiến hành bàn giao thiết bị với nội dung sau:</div>' +
+    '<table><thead><tr><th>STT</th><th>Tên thiết bị</th><th>Model / Mã</th><th>ĐVT</th><th>SL</th><th>Tình trạng</th><th>Ghi chú</th></tr></thead><tbody>';
+  d.items.forEach((it,i) => {
+    html += '<tr><td style="text-align:center">' + (i+1) + '</td><td>' + esc(it.ten) + '</td><td>' + esc(it.model || it.ma) + '</td><td style="text-align:center">Cái</td><td style="text-align:center">' + it.qty + '</td><td style="text-align:center">' + esc(it.tinhtrang || 'Mới') + '</td><td></td></tr>';
+  });
+  html += '</tbody></table>';
+  html += '<div style="margin-top:10px">Tổng số lượng: <b>' + h.totalQty + ' thiết bị.</b></div>';
+  if (h.showValue) html += '<div>Tổng giá trị theo báo giá: <b>' + fmt(d.total) + ' đồng</b> <i>(' + esc(d.words) + ')</i>.</div>';
+  if (h.condition) html += '<div>Tình trạng thiết bị: ' + esc(h.condition) + '.</div>';
+  if (h.accessories) html += '<div>Phụ kiện kèm theo: ' + esc(h.accessories) + '.</div>';
+  if (h.note) html += '<div>Ghi chú: ' + esc(h.note) + '</div>';
+  html += '<div style="margin-top:10px">Hai bên đã kiểm tra, đối chiếu và xác nhận thiết bị bàn giao đúng chủng loại, số lượng, tình trạng nêu trên. Biên bản được lập thành 02 (hai) bản, mỗi bên giữ 01 (một) bản có giá trị như nhau./.</div>' +
+    '<div class="sign"><div><b>BÊN GIAO</b><br>(Ký, ghi rõ họ tên)<div class="sign-space"></div>' + (h.giver ? '<div class="sign-name">' + esc(h.giver) + '</div>' : '') + '</div>' +
+    '<div><b>BÊN NHẬN</b><br>(Ký, ghi rõ họ tên)<div class="sign-space"></div>' + (h.receiver ? '<div class="sign-name">' + esc(h.receiver) + '</div>' : '') + '</div></div>';
+  $('handoverPreviewDoc').innerHTML = html;
+  $('handoverModal').classList.add('hidden');
+  $('handoverPreview').classList.remove('hidden');
+}
+
+function exportHandoverPDF(){
+  const h = handoverData();
+  const d = h.d;
+  if (!d.items.length){ toast('Bạn chưa chọn thiết bị nào.'); return; }
+  const so = h.so, dateWords = h.dateWords;
+  const giver = h.giver, giverRole = h.giverRole;
+  const receiver = h.receiver, receiverRole = h.receiverRole;
+  const condition = h.condition, accessories = h.accessories, note = h.note, showValue = h.showValue;
 
   const {jsPDF} = window.jspdf;
   const doc = new jsPDF({unit:'pt', format:'a4'});
@@ -2029,7 +2091,7 @@ function exportHandoverPDF(){
   });
 
   let y2 = doc.lastAutoTable.finalY + 14;
-  const totalQty = d.items.reduce((s,it) => s + (Number(it.qty) || 0), 0);
+  const totalQty = h.totalQty;
   T('Tổng số lượng: ' + totalQty + ' thiết bị.', M, y2, 10, false); y2 += 15;
   if (showValue){
     const val = doc.splitTextToSize('Tổng giá trị theo báo giá: ' + fmt(d.total) + ' đồng (' + d.words + ').', W - 2*M);
@@ -2062,13 +2124,18 @@ function exportHandoverPDF(){
     T('Trang ' + i + '/' + pages, W/2, doc.internal.pageSize.getHeight() - 20, 8, false, 'center');
   }
   doc.save('BanGiao_' + safeName(so) + '_' + safeName(receiver) + '.pdf');
+  $('handoverPreview').classList.add('hidden');
   $('handoverModal').classList.add('hidden');
   toast('Đã xuất biên bản bàn giao.');
 }
 
 $('handoverBtn').onclick = openHandover;
 $('hCancel').onclick = () => $('handoverModal').classList.add('hidden');
+$('hPreview').onclick = renderHandoverPreview;
 $('hSave').onclick = exportHandoverPDF;
+$('hClosePreview').onclick = () => { $('handoverPreview').classList.add('hidden'); $('handoverModal').classList.remove('hidden'); };
+$('hPrintBtn').onclick = () => window.print();
+$('hPdfBtn').onclick = exportHandoverPDF;
 
 /* ===================== INIT ===================== */
 loadForm(); loadDefault();

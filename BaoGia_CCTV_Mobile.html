@@ -1754,8 +1754,9 @@ function exportExcel(){
   mergeRow(r,0,3,'KHÁCH HÀNG\n(Ký, ghi rõ họ tên)',Object.assign({},centerBold,noBorder));
   mergeRow(r,4,7,'NGƯỜI LẬP BÁO GIÁ\n(Ký, ghi rõ họ tên)',Object.assign({},centerBold,noBorder));
   addRow(); addRow(); addRow(); addRow(); addRow();
-  if (d.creator || d.sellerPhone){
+  if (d.customer || d.creator || d.sellerPhone){
     r = addRow();
+    mergeRow(r,0,3,d.customer || '',Object.assign({},centerBold,noBorder));
     mergeRow(r,4,7,(d.creator || '') + (d.sellerPhone ? (d.creator ? '\n' : '') + 'ĐT: ' + d.sellerPhone : ''),Object.assign({},center,noBorder));
   }
 
@@ -1849,11 +1850,11 @@ function exportPDF(){
   doc.autoTable({
     startY: y + 50,
     head: [['KHÁCH HÀNG\n(Ký, ghi rõ họ tên)','NGƯỜI LẬP BÁO GIÁ\n(Ký, ghi rõ họ tên)']],
-    body: [['', creatorText]],
+    body: [[d.customer || '', creatorText]],
     theme:'grid',
-    styles:{font:'TimesVN', fontStyle:'normal', fontSize:10, halign:'center', valign:'middle', cellPadding:8, lineColor:[160,160,160], minCellHeight:130},
+    styles:{font:'TimesVN', fontStyle:'normal', fontSize:10, halign:'center', valign:'bottom', cellPadding:8, lineColor:[160,160,160], minCellHeight:130},
     headStyles:{font:'TimesVN', fontStyle:'bold', fontSize:10, halign:'center', fillColor:[255,255,255], textColor:[0,0,0]},
-    columnStyles:{0:{cellWidth:(W-2*M)/2, valign:'middle'},1:{cellWidth:(W-2*M)/2, valign:'bottom'}},
+    columnStyles:{0:{cellWidth:(W-2*M)/2, valign:'bottom'},1:{cellWidth:(W-2*M)/2, valign:'bottom'}},
     margin:{left:M, right:M}
   });
 
@@ -1894,7 +1895,7 @@ function renderPreview(){
     d.notes.map(n => '• ' + esc(n)).join('<br>') + '</div>';
   const creatorLine = (d.creator ? '<div class="sign-name">' + esc(d.creator) + '</div>' : '') +
     (d.sellerPhone ? '<div>ĐT: ' + esc(d.sellerPhone) + '</div>' : '');
-  html += '<div class="sign"><div><b>KHÁCH HÀNG</b><br>(Ký, ghi rõ họ tên)<div class="sign-space"></div></div><div><b>NGƯỜI LẬP BÁO GIÁ</b><br>(Ký, ghi rõ họ tên)<div class="sign-space"></div>' + creatorLine + '</div></div>';
+  html += '<div class="sign"><div><b>KHÁCH HÀNG</b><br>(Ký, ghi rõ họ tên)<div class="sign-space"></div>' + (d.customer ? '<div class="sign-name">' + esc(d.customer) + '</div>' : '') + '</div><div><b>NGƯỜI LẬP BÁO GIÁ</b><br>(Ký, ghi rõ họ tên)<div class="sign-space"></div>' + creatorLine + '</div></div>';
   $('previewDoc').innerHTML = html;
   $('modal').classList.remove('hidden');
 }

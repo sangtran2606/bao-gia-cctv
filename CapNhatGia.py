@@ -33,6 +33,7 @@ DESKTOP_HTML = BASE / "BaoGia_CCTV.html"
 MOBILE_HTML = BASE / "BaoGia_CCTV_Mobile.html"
 WATCHLIST = BASE / "TheoDoiGia.txt"
 REPORT = BASE / "BaoCao_CapNhat.txt"
+CONFIG = BASE / "CauHinh_Gia.json"
 BACKUP_DIR = BASE / "SaoLuu"
 
 API_URL = "https://vuhoangtelecom.vn/wp-json/wc/store/products"
@@ -95,6 +96,29 @@ def money(n):
 
 def now_text():
     return datetime.now().strftime("%d/%m/%Y %H:%M")
+
+
+def price_factor():
+    """Hệ số giá bán, chỉ đọc từ biến môi trường hoặc file cấu hình cục bộ."""
+    raw = os.environ.get("HE_SO_GIA", "").strip()
+    if not raw and CONFIG.exists():
+        try:
+            cfg = json.loads(CONFIG.read_text(encoding="utf-8-sig"))
+            raw = str(cfg.get("he_so", "")).strip()
+        except Exception as exc:  # noqa: BLE001
+            raise SystemExit("LỖI: không đọc được " + CONFIG.name + ": " + str(exc))
+    if not raw:
+        raise SystemExit(
+            "LỖI: thiếu hệ số giá. Tạo file " + CONFIG.name
+            + ' hoặc đặt biến môi trường HE_SO_GIA.'
+        )
+    try:
+        value = float(raw.replace(",", "."))
+    except ValueError:
+        raise SystemExit("LỖI: hệ số giá không hợp lệ.")
+    if value <= 0:
+        raise SystemExit("LỖI: hệ số giá phải lớn hơn 0.")
+    return value
 
 
 def log(msg=""):
@@ -273,6 +297,19 @@ def ensure_extra_columns(ws):
     return result
 
 
+def remove_extra_columns(ws):
+    """Xoá các cột nội bộ (giá gốc, link nguồn) trước khi công khai file."""
+    names = {n.strip().lower() for n in EXTRA_HEADERS}
+    idxs = [
+        i
+        for i in range(1, ws.max_column + 1)
+        if str(ws.cell(1, i).value or "").strip().lower() in names
+    ]
+    for i in sorted(idxs, reverse=True):
+        ws.delete_cols(i)
+    return len(idxs)
+
+
 def write_extra_cells(ws, row, extra_cols, info, stamp):
     from openpyxl.styles import Alignment, Border, Font, Side
 
@@ -372,7 +409,6 @@ def build_mobile():
 def write_report(results, stamp, dry_run, changed, not_found, hidden, errors, extra):
     lines = []
     lines.append("CẬP NHẬT GIÁ CCTV - " + stamp)
-    lines.append("Nguồn: https://vuhoangtelecom.vn/")
     lines.append("Chế độ: " + ("CHẠY THỬ (không ghi file)" if dry_run else "CẬP NHẬT THẬT"))
     lines.append("")
     lines.append("TÓM TẮT")
@@ -390,20 +426,17 @@ def write_report(results, stamp, dry_run, changed, not_found, hidden, errors, ex
         lines.append("[%s] %s" % (r["sku"], r.get("name") or ""))
         if r["status"] == "ok":
             old = r.get("old_price")
+            sell = r.get("sell", r["price"])
             if old is None:
-                lines.append("    Giá web : %s đ" % money(r["price"]))
+                lines.append("    Giá bán : %s đ" % money(sell))
             else:
-                diff = r["price"] - old
+                diff = sell - old
                 sign = "+" if diff > 0 else ""
                 lines.append("    Giá cũ  : %s đ" % money(old))
-                lines.append("    Giá web : %s đ  (%s%s đ)" % (money(r["price"]), sign, money(diff)))
-            if r.get("regular") and r["regular"] != r["price"]:
-                lines.append("    Giá niêm yết: %s đ" % money(r["regular"]))
-            if r["price"] <= 0:
+                lines.append("    Giá bán : %s đ  (%s%s đ)" % (money(sell), sign, money(diff)))
+            if sell <= 0:
                 lines.append("    LƯU Ý: web đang để giá 0 / Liên hệ -> giữ nguyên giá cũ.")
             lines.append("    Tồn kho : %s" % ("Còn hàng" if r.get("in_stock") else "Hết hàng / Liên hệ"))
-            if r.get("permalink"):
-                lines.append("    Link    : " + r["permalink"])
             if r.get("note"):
                 lines.append("    Ghi chú : " + r["note"])
         elif r["status"] == "manual":
@@ -428,7 +461,10 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Chỉ xem, không ghi file")
     parser.add_argument("--no-mobile", action="store_true", help="Không tạo lại file mobile")
     parser.add_argument("--no-backup", action="store_true", help="Không sao lưu danh mục (dùng khi chạy trên web)")
+    parser.add_argument("--public", action="store_true", help="Bản công khai: ẩn cột nội bộ, không ghi giá gốc")
     args = parser.parse_args()
+
+    factor = price_factor()
 
     log("=" * 70)
     log("CẬP NHẬT GIÁ CCTV TỪ VUHOANGTELECOM.VN")
@@ -471,7 +507,7 @@ def main():
             cols[name] = found or (fallback + 1)
         model_map = catalog_model_map(ws, cols)
 
-    extra_cols = ensure_extra_columns(ws)
+    extra_cols = {} if args.public else ensure_extra_columns(ws)
     stamp = now_text()
 
     results = []
@@ -511,7 +547,9 @@ def main():
             time.sleep(0.3)
             continue
 
-        log("        -> %s đ | %s" % (money(info["price"]), "còn hàng" if info["in_stock"] else "hết/Liên hệ"))
+        sell = int(round(info["price"] * factor))
+        info["sell"] = sell
+        log("        -> %s đ | %s" % (money(sell), "còn hàng" if info["in_stock"] else "hết/Liên hệ"))
 
         if row is None:
             info["note"] = "Mã này CHƯA CÓ trong DanhMuc_CCTV.xlsx (chỉ báo giá web)."
@@ -524,15 +562,15 @@ def main():
             except (TypeError, ValueError):
                 old = 0
             info["old_price"] = old
-            if info["price"] > 0:
+            if sell > 0:
                 if not args.dry_run:
-                    ws.cell(row, cols["Đơn giá (VNĐ)"]).value = info["price"]
+                    ws.cell(row, cols["Đơn giá (VNĐ)"]).value = sell
                 changed += 1
-                log("        -> Cập nhật: %s đ -> %s đ" % (money(old), money(info["price"])))
+                log("        -> Cập nhật: %s đ -> %s đ" % (money(old), money(sell)))
             else:
                 hidden += 1
                 log("        -> Giá 0/Liên hệ, giữ nguyên %s đ" % money(old))
-            if not args.dry_run:
+            if not args.dry_run and not args.public:
                 write_extra_cells(ws, row, extra_cols, info, stamp)
 
         results.append(info)
@@ -542,6 +580,9 @@ def main():
     write_report(results, stamp, args.dry_run, changed, not_found, hidden, errors, extra)
 
     if not args.dry_run:
+        if args.public:
+            removed = remove_extra_columns(ws)
+            log("Đã ẩn %d cột nội bộ khỏi file công khai." % removed)
         wb.save(CATALOG_XLSX)
         rows = catalog_rows_for_js(ws, cols)
         write_catalog_js(rows)

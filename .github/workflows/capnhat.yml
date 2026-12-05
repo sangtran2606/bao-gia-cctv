@@ -12,6 +12,8 @@ permissions:
 jobs:
   capnhat:
     runs-on: ubuntu-latest
+    env:
+      HE_SO_GIA: ${{ secrets.HE_SO_GIA }}
     steps:
       - name: Lay ma nguon
         uses: actions/checkout@v4
@@ -25,7 +27,7 @@ jobs:
         run: pip install openpyxl
 
       - name: Cap nhat gia
-        run: python CapNhatGia.py --no-mobile --no-backup
+        run: python CapNhatGia.py --no-mobile --no-backup --public
 
       - name: Luu thay doi
         run: |

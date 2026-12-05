@@ -13,8 +13,8 @@ Bản web của tool báo giá camera quan sát (CCTV), chạy được trên m�
 - `catalog-default.js` - danh mục nạp sẵn (tự cập nhật giá)
 - `DanhMuc_CCTV.xlsx` - danh mục gốc (tự cập nhật giá)
 - `TheoDoiGia.txt` - danh sách mã cần cập nhật giá
-- `CapNhatGia.py` - script lấy giá từ vuhoangtelecom.vn
-- `BaoCao_CapNhat.txt` - báo cáo lần cập nhật gần nhất
+- `CapNhatGia.py` - script cập nhật giá tự động
+- `TheoDoiGia.txt` - danh sách mã cần cập nhật giá
 - `.github/workflows/capnhat.yml` - tự chạy 08:00 mỗi ngày
 
 ## Cập nhật giá

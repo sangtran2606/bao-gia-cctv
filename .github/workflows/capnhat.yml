@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add DanhMuc_CCTV.xlsx catalog-default.js BaoCao_CapNhat.txt
+          git add DanhMuc_CCTV.xlsx catalog-default.js
           if git diff --cached --quiet; then
             echo "Khong co thay doi."
           else

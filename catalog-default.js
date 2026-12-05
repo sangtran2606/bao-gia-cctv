@@ -417,7 +417,7 @@ window.DEFAULT_CATALOG = [
     0,
     24,
     "Mới",
-    "★ HOT | CẦN NHẬP GIÁ (không thấy trên vuhoangtelecom)"
+    "★ HOT | CẦN NHẬP GIÁ"
   ],
   [
     "NVR-007",

@@ -121,6 +121,14 @@ def price_factor():
     return value
 
 
+def round_sell(value):
+    """Làm tròn giá bán đến 1.000 đồng (không để lẻ hàng trăm)."""
+    try:
+        return int((float(value) + 500) // 1000 * 1000)
+    except (TypeError, ValueError):
+        return 0
+
+
 def log(msg=""):
     print(msg)
 
@@ -547,7 +555,7 @@ def main():
             time.sleep(0.3)
             continue
 
-        sell = int(round(info["price"] * factor))
+        sell = round_sell(info["price"] * factor)
         info["sell"] = sell
         log("        -> %s đ | %s" % (money(sell), "còn hàng" if info["in_stock"] else "hết/Liên hệ"))
 

@@ -4,7 +4,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Hikvision DS-2CD2043G2-IU 4MP PoE",
     "DS-2CD2043G2-IU",
-    2517900,
+    2518000,
     24,
     "Mới",
     "Bullet, thoáng hồng ngoại 30m"
@@ -24,7 +24,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Hikvision DS-2CD2343G2-IU 4MP Dome",
     "DS-2CD2343G2-IU",
-    2374900,
+    2375000,
     24,
     "Mới",
     "Dome, chống bụi nước IP67"
@@ -134,7 +134,7 @@ window.DEFAULT_CATALOG = [
     "Camera Analog",
     "Hikvision DS-2CE56D0T-IR 2MP Dome",
     "DS-2CE56D0T-IR",
-    515900,
+    516000,
     24,
     "Mới",
     "Dome AHD"
@@ -184,7 +184,7 @@ window.DEFAULT_CATALOG = [
     "Đầu ghi",
     "Hikvision DS-7204HQHI-K1 đầu ghi analog 4 kênh",
     "DS-7204HQHI-K1",
-    1538900,
+    1539000,
     24,
     "Mới",
     "Hỗ trợ camera AHD/TVI"
@@ -334,7 +334,7 @@ window.DEFAULT_CATALOG = [
     "Thiết bị mạng",
     "Switch để bàn 5 cổng 10/100M TP-Link MS110P (PoE)",
     "MS110P",
-    658900,
+    659000,
     24,
     "Mới",
     "★ HOT | Switch 5 cổng 10/100M, 4 cổng PoE"
@@ -344,7 +344,7 @@ window.DEFAULT_CATALOG = [
     "Thiết bị mạng",
     "Switch để bàn 6 cổng 10/100M TP-Link MS106LP (PoE)",
     "MS106LP",
-    471900,
+    472000,
     24,
     "Mới",
     "★ HOT | Switch 6 cổng 10/100M, 4 cổng PoE"
@@ -364,7 +364,7 @@ window.DEFAULT_CATALOG = [
     "Thiết bị mạng",
     "Switch mạng thông minh 16 cổng PoE Hikvision DS-3E1318P-EI/M",
     "DS-3E1318P-EI/M",
-    4020500,
+    4021000,
     24,
     "Mới",
     "★ HOT | 16 PoE, Smart Managed"
@@ -384,7 +384,7 @@ window.DEFAULT_CATALOG = [
     "Thiết bị mạng",
     "Switch PoE 8 cổng Hikvision DS-3E1310P-EI/M",
     "DS-3E1310P-EI/M",
-    1512500,
+    1513000,
     24,
     "Mới",
     "★ HOT | 8 PoE"
@@ -474,7 +474,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP bán cầu 4MP Hikvision DS-2CD1143G3-LIU",
     "DS-2CD1143G3-LIU",
-    1710500,
+    1711000,
     24,
     "Mới",
     "★ HOT | Dome 4MP, mic, đèn sáng"
@@ -484,7 +484,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP bán cầu vát 4MP Hikvision DS-2CD1343G3-LIU",
     "DS-2CD1343G3-LIU",
-    1633500,
+    1634000,
     24,
     "Mới",
     "★ HOT | Turret 4MP, mic, đèn sáng"
@@ -494,7 +494,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP thân trụ 4MP Hikvision DS-2CD1043G3-LIU",
     "DS-2CD1043G3-LIU",
-    1633500,
+    1634000,
     24,
     "Mới",
     "★ HOT | Bullet 4MP, mic, đèn sáng"
@@ -504,7 +504,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP bán cầu vát 2MP Hikvision DS-2CD1321G2H-LIU",
     "DS-2CD1321G2H-LIU",
-    922900,
+    923000,
     24,
     "Mới",
     "★ HOT | Turret 2MP, mic, đèn sáng"
@@ -514,7 +514,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP bán cầu 2MP Hikvision DS-2CD1121G2H-LIU",
     "DS-2CD1121G2H-LIU",
-    962500,
+    963000,
     24,
     "Mới",
     "★ HOT | Dome 2MP, mic, đèn sáng"
@@ -524,7 +524,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP thân trụ 2MP Hikvision DS-2CD1021G2H-LIU",
     "DS-2CD1021G2H-LIU",
-    929500,
+    930000,
     24,
     "Mới",
     "★ HOT | Bullet 2MP, mic, đèn sáng"
@@ -624,7 +624,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP thân trụ 2MP Dahua DH-IPC-HFW1239TL1-A-IL",
     "DH-IPC-HFW1239TL1-A-IL",
-    962500,
+    963000,
     24,
     "Mới",
     "★ HOT | Bullet 2MP, có mic, đèn sáng"
@@ -634,7 +634,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP bán cầu 2MP Dahua DH-IPC-HDW1239V-A-IL",
     "DH-IPC-HDW1239V-A-IL",
-    977900,
+    978000,
     24,
     "Mới",
     "★ HOT | Dome 2MP, có mic, đèn sáng"

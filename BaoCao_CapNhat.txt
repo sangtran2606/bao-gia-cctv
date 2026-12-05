@@ -1,5 +1,4 @@
-﻿CẬP NHẬT GIÁ CCTV - 05/12/2026 02:21
-Nguồn: https://vuhoangtelecom.vn/
+﻿CẬP NHẬT GIÁ CCTV - 05/12/2026 14:50
 Chế độ: CẬP NHẬT THẬT
 
 TÓM TẮT
@@ -14,259 +13,187 @@ CHI TIẾT
 ------------------------------------------------------------------------------
 [DS-2CD2043G2-IU] Camera IP thân trụ hồng ngoại 4MP HIKVISION DS-2CD2043G2-IU
     Giá cũ  : 2.289.000 đ
-    Giá web : 2.289.000 đ  (0 đ)
-    Giá niêm yết: 4.490.000 đ
+    Giá bán : 2.517.900 đ  (+228.900 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-than-tru-hong-ngoa%cc%a3i-4mp-hikvision-ds-2cd2043g2-iu/
 
 [DS-2CD2343G2-IU] Camera IP bán cầu hồng ngoại 2MP HIKVISION DS-2CD2343G2-IU
     Giá cũ  : 2.159.000 đ
-    Giá web : 2.159.000 đ  (0 đ)
-    Giá niêm yết: 4.159.000 đ
+    Giá bán : 2.374.900 đ  (+215.900 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-ban-cau-hong-ngoa%cc%a3i-2mp-hikvision-ds-2cd2343g2-iu/
 
 [DS-2CE56D0T-IR] Camera HDTVI Dome 2.0MP Hikvision DS-2CE56D0T-IR
     Giá cũ  : 469.000 đ
-    Giá web : 469.000 đ  (0 đ)
-    Giá niêm yết: 890.000 đ
+    Giá bán : 515.900 đ  (+46.900 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-hdtvi-dome-hikvision-ds-2ce56d0t-ir-2-0mp/
 
 [DS-7204HQHI-K1] Đầu ghi 4 kênh HDTVI H.265+ Hikvision DS-7204HQHI-K1
     Giá cũ  : 1.399.000 đ
-    Giá web : 1.399.000 đ  (0 đ)
-    Giá niêm yết: 3.120.000 đ
+    Giá bán : 1.538.900 đ  (+139.900 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-4-kenh-hdtvi-h-265-hikvision-ds-7204hqhi-k1/
 
 [MS110P] Switch Để Bàn 10 Cổng 10/100M Mercusys MS110P
     Giá cũ  : 599.000 đ
-    Giá web : 599.000 đ  (0 đ)
-    Giá niêm yết: 999.000 đ
+    Giá bán : 658.900 đ  (+59.900 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/switch-de-ban-10-cong-10-100m-mercusys-ms110p/
 
 [MS106LP] Switch Để Bàn 6 Cổng 10/100M Mercusys MS106LP
     Giá cũ  : 429.000 đ
-    Giá web : 429.000 đ  (0 đ)
-    Giá niêm yết: 739.000 đ
+    Giá bán : 471.900 đ  (+42.900 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/switch-de-ban-6-cong-10-100m-mercusys-ms106lp/
 
 [DS-3E1520P-EI/M] Switch 16 cổng PoE HIKVISION DS-3E1520P-EI/M
     Giá cũ  : 5.700.000 đ
-    Giá web : 5.700.000 đ  (0 đ)
-    Giá niêm yết: 7.745.000 đ
+    Giá bán : 6.270.000 đ  (+570.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/switch-poe-hikvision-16-cong-ds-3e1520p-ei-m/
 
 [DS-3E1318P-EI/M] Switch mạng thông minh 16 cổng PoE HIKVISION DS-3E1318P-EI/M
     Giá cũ  : 3.655.000 đ
-    Giá web : 3.655.000 đ  (0 đ)
-    Giá niêm yết: 6.090.000 đ
+    Giá bán : 4.020.500 đ  (+365.500 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/switch-mang-thong-minh-16-cong-poe-hikvision-ds-3e1318p-ei-m/
 
 [DS-3E1309P-EI/M] Switch mạng thông minh 8 cổng PoE HIKVISION DS-3E1309P-EI/M
     Giá cũ  : 1.150.000 đ
-    Giá web : 1.150.000 đ  (0 đ)
-    Giá niêm yết: 2.150.000 đ
+    Giá bán : 1.265.000 đ  (+115.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/switch-mang-thong-minh-8-cong-poe-hikvision-ds-3e1309p-ei-m/
 
 [DS-3E1310P-EI/M] Switch PoE 8 cổng HIKVISION DS-3E1310P-EI/M
     Giá cũ  : 1.375.000 đ
-    Giá web : 1.375.000 đ  (0 đ)
-    Giá niêm yết: 2.290.000 đ
+    Giá bán : 1.512.500 đ  (+137.500 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/switch-poe-8-cong-hikvision-ds-3e1310p-ei-m/
 
 [DS-3E1105P-EI/M] Switch mạng thông minh 4 cổng PoE HIKVISION DS-3E1105P-EI/M
     Giá cũ  : 810.000 đ
-    Giá web : 810.000 đ  (0 đ)
-    Giá niêm yết: 1.350.000 đ
+    Giá bán : 891.000 đ  (+81.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/switch-mang-thong-minh-4-cong-poe-hikvision-ds-3e1105p-ei-m/
 
 [DS-3E1106P-EI/M] Switch mạng 4 cổng PoE HIKVISION DS-3E1106P-EI/M
     Giá cũ  : 760.000 đ
-    Giá web : 760.000 đ  (0 đ)
-    Giá niêm yết: 1.270.000 đ
+    Giá bán : 836.000 đ  (+76.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/switch-mang-4-cong-poe-hikvision-ds-3e1106p-ei-m/
 
 [DS-7632NXI-K2] 
     KHÔNG TÌM THẤY mã này trên web.
 
 [DS-7616NXI-K1] Đầu ghi hình IP 16 kênh AcuSense HIKVISION DS-7616NXI-K1
     Giá cũ  : 2.990.000 đ
-    Giá web : 2.990.000 đ  (0 đ)
-    Giá niêm yết: 5.720.000 đ
+    Giá bán : 3.289.000 đ  (+299.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-hinh-ip-16-kenh-acusense-hikvision-ds-7616nxi-k1/
 
 [DS-7608NXI-K1] Đầu ghi hình IP 8 kênh AcuSense HIKVISION DS-7608NXI-K1
     Giá cũ  : 2.520.000 đ
-    Giá web : 2.520.000 đ  (0 đ)
-    Giá niêm yết: 4.830.000 đ
+    Giá bán : 2.772.000 đ  (+252.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-hinh-ip-8-kenh-acusense-hikvision-ds-7608nxi-k1/
 
 [DS-7604NXI-K1] Đầu ghi hình IP 4 kênh AcuSense HIKVISION DS-7604NXI-K1
     Giá cũ  : 2.200.000 đ
-    Giá web : 2.200.000 đ  (0 đ)
-    Giá niêm yết: 4.230.000 đ
+    Giá bán : 2.420.000 đ  (+220.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-hinh-ip-4-kenh-acusense-hikvision-ds-7604nxi-k1/
 
 [DS-7108NI-Q1/M] Đầu ghi IP H.265+ 8 kênh HIKVISION DS-7108NI-Q1/M
     Giá cũ  : 1.190.000 đ
-    Giá web : 1.190.000 đ  (0 đ)
-    Giá niêm yết: 2.260.000 đ
+    Giá bán : 1.309.000 đ  (+119.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-ip-h-265-8-kenh-hikvision-ds-7108ni-q1-m/
 
 [DS-7104NI-Q1/M] Đầu ghi IP H.265+ 4 kênh Hikvision DS-7104NI-Q1/M
     Giá cũ  : 1.090.000 đ
-    Giá web : 1.090.000 đ  (0 đ)
-    Giá niêm yết: 2.050.000 đ
+    Giá bán : 1.199.000 đ  (+109.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-ip-h-265-4-kenh-hikvision-ds-7104ni-q1-m/
 
 [DS-2CD1143G3-LIU] Camera IP bán cầu 4MP Hikvision DS-2CD1143G3-LIU
     Giá cũ  : 1.555.000 đ
-    Giá web : 1.555.000 đ  (0 đ)
-    Giá niêm yết: 2.990.000 đ
+    Giá bán : 1.710.500 đ  (+155.500 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-4mp-hikvision-ds-2cd1143g3-liu/
 
 [DS-2CD1343G3-LIU] Camera IP bán cầu vát 4MP Hikvision DS-2CD1343G3-LIU
     Giá cũ  : 1.485.000 đ
-    Giá web : 1.485.000 đ  (0 đ)
-    Giá niêm yết: 2.850.000 đ
+    Giá bán : 1.633.500 đ  (+148.500 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-4mp-hikvision-ds-2cd1343g3-liu/
 
 [DS-2CD1043G3-LIU] Camera IP 4MP HIKVISION DS-2CD1043G3-LIU
     Giá cũ  : 1.485.000 đ
-    Giá web : 1.485.000 đ  (0 đ)
-    Giá niêm yết: 2.850.000 đ
+    Giá bán : 1.633.500 đ  (+148.500 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-4mp-hikvision-ds-2cd1043g3-liu/
 
 [DS-2CD1321G2H-LIU] Camera IP bán cầu vát 2MP Hikvision DS-2CD1321G2H-LIU
     Giá cũ  : 839.000 đ
-    Giá web : 839.000 đ  (0 đ)
-    Giá niêm yết: 1.610.000 đ
+    Giá bán : 922.900 đ  (+83.900 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-2mp-hikvision-ds-2cd1321g2h-liu/
 
 [DS-2CD1121G2H-LIU] Camera IP bán cầu 2MP Hikvision DS-2CD1121G2H-LIU
     Giá cũ  : 875.000 đ
-    Giá web : 875.000 đ  (0 đ)
-    Giá niêm yết: 1.680.000 đ
+    Giá bán : 962.500 đ  (+87.500 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-2mp-hikvision-ds-2cd1121g2h-liu/
 
 [DS-2CD1021G2H-LIU] Camera IP 2MP HIKVISION DS-2CD1021G2H-LIU
     Giá cũ  : 845.000 đ
-    Giá web : 845.000 đ  (0 đ)
-    Giá niêm yết: 1.610.000 đ
+    Giá bán : 929.500 đ  (+84.500 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-2mp-hikvision-ds-2cd1021g2h-liu/
 
 [DH-CS4010-8ET-60] Switch PoE Cloud 10 port DAHUA DH-CS4010-8ET-60
     Giá cũ  : 890.000 đ
-    Giá web : 890.000 đ  (0 đ)
-    Giá niêm yết: 1.739.000 đ
+    Giá bán : 979.000 đ  (+89.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/switch-poe-cloud-10-port-dahua-dh-cs4010-8et-60/
 
 [DH-CS4006-4ET2GT-36] Switch 6 cổng DAHUA DH-CS4006-4ET2GT-36
     Giá cũ  : 570.000 đ
-    Giá web : 570.000 đ  (0 đ)
-    Giá niêm yết: 1.000.000 đ
+    Giá bán : 627.000 đ  (+57.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/switch-6-cong-dahua-dh-cs4006-4et2gt-36/
 
 [DHI-NVR4232-4KS3] Đầu ghi hình IP 32 kênh DAHUA DHI-NVR4232-4KS3
     Giá cũ  : 4.970.000 đ
-    Giá web : 4.970.000 đ  (0 đ)
-    Giá niêm yết: 9.575.000 đ
+    Giá bán : 5.467.000 đ  (+497.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-hinh-ip-32-kenh-dahua-dhi-nvr4232-4ks3/
 
 [DHI-NVR4116HS-4KS3] Đầu ghi hình IP 16 kênh DAHUA DHI-NVR4116HS-4KS3
     Giá cũ  : 3.280.000 đ
-    Giá web : 3.280.000 đ  (0 đ)
-    Giá niêm yết: 6.319.000 đ
+    Giá bán : 3.608.000 đ  (+328.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-hinh-ip-16-kenh-dahua-dhi-nvr4116hs-4ks3/
 
 [DHI-NVR2116HS-4KS3] Đầu ghi hình IP 16 kênh DAHUA DHI-NVR2116HS-4KS3
     Giá cũ  : 2.440.000 đ
-    Giá web : 2.440.000 đ  (0 đ)
-    Giá niêm yết: 4.700.000 đ
+    Giá bán : 2.684.000 đ  (+244.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-hinh-ip-16-kenh-dahua-dhi-nvr2116hs-4ks3/
 
 [DHI-NVR2108HS-4KS3] Đầu ghi hình IP 8 kênh DAHUA DHI-NVR2108HS-4KS3
     Giá cũ  : 2.180.000 đ
-    Giá web : 2.180.000 đ  (0 đ)
-    Giá niêm yết: 4.195.000 đ
+    Giá bán : 2.398.000 đ  (+218.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-hinh-ip-8-kenh-dahua-dhi-nvr2108hs-4ks3/
 
 [DHI-NVR1108HS-S3/H-VN] Đầu ghi hình IP 8 kênh DAHUA DHI-NVR1108HS-S3/H-VN
     Giá cũ  : 1.290.000 đ
-    Giá web : 1.290.000 đ  (0 đ)
-    Giá niêm yết: 2.489.000 đ
+    Giá bán : 1.419.000 đ  (+129.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-hinh-ip-8-kenh-dahua-dhi-nvr1108hs-s3-h/
 
 [DHI-NVR1104HS-S3/H-VN] Đầu ghi hình IP 4 kênh DAHUA DHI-NVR1104HS-S3/H-VN
     Giá cũ  : 750.000 đ
-    Giá web : 750.000 đ  (0 đ)
-    Giá niêm yết: 999.000 đ
+    Giá bán : 825.000 đ  (+75.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/dau-ghi-hinh-ip-4-kenh-dahua-dh-nvr1104hs-s3-h/
 
 [DH-IPC-B1E29-A-IL] Camera IP 2MP DAHUA DH-IPC-B1E29-A-IL
     Giá cũ  : 800.000 đ
-    Giá web : 800.000 đ  (0 đ)
-    Giá niêm yết: 1.440.000 đ
+    Giá bán : 880.000 đ  (+80.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-2mp-dahua-dh-ipc-b1e29-a-il/
 
 [DH-IPC-HFW1239TL1-A-IL] Camera IP 2MP DAHUA DH-IPC-HFW1239TL1-A-IL có mic
     Giá cũ  : 875.000 đ
-    Giá web : 875.000 đ  (0 đ)
-    Giá niêm yết: 1.750.000 đ
+    Giá bán : 962.500 đ  (+87.500 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-2mp-dahua-dh-ipc-hfw1239tl1-a-il-co-mic/
 
 [DH-IPC-HDW1239V-A-IL] Camera IP 2MP DAHUA DH-IPC-HDW1239V-A-IL có mic
     Giá cũ  : 889.000 đ
-    Giá web : 889.000 đ  (0 đ)
-    Giá niêm yết: 1.775.000 đ
+    Giá bán : 977.900 đ  (+88.900 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-ip-2mp-dahua-dh-ipc-hdw1239v-a-il-co-mic/
 
 [DH-IPC-HFW1230TL2-A] Camera IP 2MP DAHUA DH-IPC-HFW1230TL2-A
     Giá cũ  : 700.000 đ
-    Giá web : 700.000 đ  (0 đ)
-    Giá niêm yết: 1.265.000 đ
+    Giá bán : 770.000 đ  (+70.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-dahua-dh-ipc-hfw1230tl2-a/
 
 [DH-IPC-HDW1230T2-A] Camera IP 2MP Dome DAHUA DH-IPC-HDW1230T2-A
     Giá cũ  : 700.000 đ
-    Giá web : 700.000 đ  (0 đ)
-    Giá niêm yết: 1.265.000 đ
+    Giá bán : 770.000 đ  (+70.000 đ)
     Tồn kho : Còn hàng
-    Link    : https://vuhoangtelecom.vn/san-pham/camera-dahua-dh-ipc-hdw1230t2-a/
 
 ------------------------------------------------------------------------------
-File danh mục: /home/runner/work/bao-gia-cctv/bao-gia-cctv/DanhMuc_CCTV.xlsx
-File báo cáo: /home/runner/work/bao-gia-cctv/bao-gia-cctv/BaoCao_CapNhat.txt
+File danh mục: D:\Tool báo giá\DanhMuc_CCTV.xlsx
+File báo cáo: D:\Tool báo giá\BaoCao_CapNhat.txt

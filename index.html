@@ -36,11 +36,26 @@
   header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
   header h1{margin:0;font-size:21px;color:var(--primary)}
   .header-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .toolbar{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+    .toolbar{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
   .toolbar input.search{flex:1;min-width:220px}
-  .chips{display:flex;gap:6px;flex-wrap:wrap}
-  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--muted)}
-  .chip.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+  .filters{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+  .filter-row{display:flex;gap:8px;align-items:flex-start;margin-top:8px;flex-wrap:wrap}
+  .filter-row:first-child{margin-top:0}
+  .filter-label{min-width:72px;font-size:12px;font-weight:700;color:var(--muted);padding-top:6px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--muted);user-select:none}
+  .chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .chip.hot{border-color:#f3c9a8;color:#b85a1b}
+  .chip.hot.active{background:#d86a12;border-color:#d86a12;color:#fff}
+  .filter-meta{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .link-clear{border:0;background:none;color:var(--primary);font-size:12px;cursor:pointer;padding:0;text-decoration:underline}
+  .link-clear:disabled{color:#9aa7b3;cursor:default;text-decoration:none}
+  .selected-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .sel-pill{display:inline-flex;align-items:center;gap:8px;background:#f3f8fc;border:1px solid #cfe0ef;color:var(--text);border-radius:999px;padding:6px 10px;font-size:12px;max-width:100%}
+  .sel-pill b{color:var(--primary)}
+  .sel-pill .sel-name{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sel-pill .x{border:0;background:none;color:#a33;font-size:14px;cursor:pointer;padding:0 0 0 2px;line-height:1}
+  .sel-pill .x:hover{color:#d00}
   .hint{font-size:12px;color:var(--muted)}
   .catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
   .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;position:relative;transition:.15s}
@@ -176,9 +191,33 @@
     </header>
 
     <div class="toolbar">
-      <input class="search" id="search" placeholder="🔍 Tìm mã, camera IP, đầu ghi, ổ cứng, PoE...">
-      <div class="chips" id="groups"></div>
-      <span class="hint" id="countInfo"></span>
+      <input class="search" id="search" placeholder="🔍 Tìm mã, tên, model...">
+      <button class="btn light small" id="clearFilters" type="button">Xoá lọc</button>
+    </div>
+    <div class="filters" id="filters">
+      <div class="filter-row">
+        <div class="filter-label">Hãng</div>
+        <div class="chips" id="brandChips"></div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-label">Loại</div>
+        <div class="chips" id="typeChips"></div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-label">Kiểu dáng</div>
+        <div class="chips" id="formChips"></div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-label">Khác</div>
+        <div class="chips" id="extraChips"></div>
+      </div>
+      <div class="filter-meta">
+        <span class="hint" id="activeFilterInfo">Chưa chọn bộ lọc</span>
+        <span class="hint" id="countInfo"></span>
+        <button type="button" class="chip" id="showSelectedBtn">✅ Đã chọn (0)</button>
+        <button type="button" class="link-clear" id="clearSelectedBtn" disabled>Bỏ chọn hết</button>
+      </div>
+      <div class="selected-strip hidden" id="selectedStrip"></div>
     </div>
 
     <div class="catalog" id="catalog"></div>
@@ -297,10 +336,11 @@ const SELLER_DEFAULT = {
 };
 let catalog = [];
 let selected = {};
-let activeGroup = 'Tất cả';
 const CUSTOM_KEY = 'baogia_custom_v1';
 let editingCustomId = null;
 let editingCustomSelected = false;
+const activeFilters = { brand: new Set(), type: new Set(), form: new Set(), extra: new Set() };
+let showOnlySelected = false;
 
 function loadCustoms(){
   try {
@@ -350,13 +390,13 @@ function loadDefault(){
   catalog = normalizeRows(window.DEFAULT_CATALOG || []);
   mergeCustoms();
   selected = {};
-  renderGroups(); renderCatalog(); recalc();
+  renderFilters(); renderCatalog(); recalc();
 }
 function loadFromRows(rows){
   const c = normalizeRows(rows);
   if (!c.length){ toast('Không đọc được dữ liệu. Kiểm tra lại file Excel.'); return; }
   catalog = c; mergeCustoms(); selected = {};
-  renderGroups(); renderCatalog(); recalc();
+  renderFilters(); renderCatalog(); recalc();
   toast('Đã nạp ' + c.length + ' thiết bị từ file danh mục.');
 }
 
@@ -408,27 +448,169 @@ $('resetForm').onclick = () => {
   saveForm(); recalc(); toast('Đã đặt lại thông tin.');
 };
 
-/* ===================== CATALOG UI ===================== */
-function renderGroups(){
-  const groups = ['Tất cả', '★ HOT', ...Array.from(new Set(catalog.map(x => x.nhom))).filter(Boolean)];
-  if (!groups.includes(activeGroup)) activeGroup = 'Tất cả';
-  $('groups').innerHTML = groups.map(g => '<button class="chip ' + (g === activeGroup ? 'active' : '') + '" data-g="' + esc(g) + '">' + esc(g) + '</button>').join('');
-  $('groups').querySelectorAll('.chip').forEach(b => b.onclick = () => { activeGroup = b.dataset.g; renderGroups(); renderCatalog(); });
+/* ===================== CATALOG UI / FILTERS ===================== */
+const FILTER_DEFS = {
+  brand: [
+    {id:'Hikvision', label:'Hikvision', test:x => /hikvision/i.test(x._text)},
+    {id:'Dahua', label:'Dahua', test:x => /dahua/i.test(x._text)},
+    {id:'Imou', label:'Imou', test:x => /imou/i.test(x._text)},
+    {id:'KBVision', label:'KBVision', test:x => /kbvision|kbone/i.test(x._text)},
+    {id:'Uniview', label:'Uniview', test:x => /uniview|\bunv\b/i.test(x._text)},
+    {id:'TP-Link', label:'TP-Link', test:x => /tp-?link|mercusys|tplink/i.test(x._text)},
+    {id:'Seagate', label:'Seagate', test:x => /seagate|skyhawk/i.test(x._text)},
+    {id:'WD', label:'WD', test:x => /\bwd\b|western digital|purple/i.test(x._text)},
+    {id:'Khác', label:'Hãng khác', test:x => !/hikvision|dahua|imou|kbvision|kbone|tp-?link|mercusys|tplink|seagate|skyhawk|\bwd\b|western digital|purple/i.test(x._text)}
+  ],
+  type: [
+    {id:'Camera IP', label:'Camera IP', test:x => /camera\s*ip|\bip\b/i.test(x.nhom + ' ' + x.ten) || (/camera/i.test(x.nhom) && /ip/i.test(x.nhom))},
+    {id:'Camera Analog', label:'Camera Analog', test:x => /analog|ahd|tvi|cvi|hdtvi/i.test(x.nhom + ' ' + x._text) && /camera/i.test(x.nhom + ' ' + x.ten)},
+    {id:'Đầu ghi', label:'Đầu ghi NVR/DVR', test:x => /đầu ghi|đầu ghi hình|\bnvr\b|\bdvr\b|xvr/i.test(x.nhom + ' ' + x.ten)},
+    {id:'Switch PoE', label:'Switch PoE', test:x => /switch/i.test(x.ten) && /poe/i.test(x._text)},
+    {id:'Ổ cứng', label:'Ổ cứng', test:x => /ổ cứng|hdd/i.test(x.nhom + ' ' + x.ten)},
+    {id:'Phụ kiện', label:'Phụ kiện & cáp', test:x => /phụ kiện|dây cáp|đầu rj45|jack|chân đế|hộp chống nước|nguồn|adapter|màn hình/i.test(x.nhom + ' ' + x.ten)},
+    {id:'Router/4G', label:'Router / 4G', test:x => /router|4g|sim/i.test(x._text) && !/camera/i.test(x.ten)},
+    {id:'Dịch vụ', label:'Dịch vụ', test:x => /dịch vụ|công lắp|lắp đặt/i.test(x.nhom + ' ' + x.ten)}
+  ],
+  form: [
+    {id:'Dome', label:'Dome (bán cầu)', test:x => /dome|bán cầu/i.test(x._text)},
+    {id:'Thân/Bullet', label:'Thân / Bullet', test:x => /thân|bullet/i.test(x._text)},
+    {id:'Turret', label:'Turret (bán cầu vát)', test:x => /turret|bán cầu vát/i.test(x._text)},
+    {id:'PTZ', label:'PTZ xoay', test:x => /\bptz\b|xoay zoom|quay quét/i.test(x._text)}
+  ],
+  extra: [
+    {id:'HOT', label:'★ HOT', test:x => /★\s*HOT/i.test(x.ghichu || ''), hot:true},
+    {id:'WiFi', label:'WiFi', test:x => /wifi|wi-fi|không dây/i.test(x._text)},
+    {id:'Có mic', label:'Có mic', test:x => /\bmic\b|thu âm|đàm thoại/i.test(x._text)}
+  ]
+};
+
+function enrichItem(x){
+  if (x._enriched) return x;
+  x._text = [x.ma,x.nhom,x.ten,x.model,x.ghichu,x.tinhtrang].join(' ').toLowerCase();
+  x._hot = /★\s*HOT/i.test(x.ghichu || '');
+  x._brand = (FILTER_DEFS.brand.find(f => f.id !== 'Khác' && f.test(x)) || {id:'Khác'}).id;
+  x._enriched = true;
+  return x;
 }
+
+function setChipState(group, id, on){
+  const set = activeFilters[group];
+  if (!set) return;
+  if (on) set.add(id); else set.delete(id);
+}
+
+function clearAllFilters(){
+  Object.keys(activeFilters).forEach(k => activeFilters[k].clear());
+  $('search').value = '';
+  renderFilters();
+  renderCatalog();
+}
+
+function renderFilterGroup(containerId, group, defs){
+  const counts = {};
+  defs.forEach(def => {
+    counts[def.id] = catalog.filter(x => {
+      if (!def.test(enrichItem(x))) return false;
+      for (const g of Object.keys(activeFilters)){
+        if (g === group) continue;
+        const set = activeFilters[g];
+        if (!set.size) continue;
+        const gdefs = FILTER_DEFS[g].filter(d => set.has(d.id));
+        if (!gdefs.some(d => d.test(x))) return false;
+      }
+      return true;
+    }).length;
+  });
+  const box = $(containerId);
+  box.innerHTML = defs.filter(def => counts[def.id] > 0 || activeFilters[group].has(def.id)).map(def => {
+    const active = activeFilters[group].has(def.id);
+    const zero = counts[def.id] === 0 ? ' style="opacity:.45"' : '';
+    return '<button type="button" class="chip ' + (active ? 'active ' : '') + (def.hot ? 'hot' : '') + '" data-filter-group="' + group + '" data-filter-id="' + esc(def.id) + '"' + zero + '>' + esc(def.label) + ' <span style="opacity:.75">(' + counts[def.id] + ')</span></button>';
+  }).join('');
+  box.querySelectorAll('[data-filter-group]').forEach(btn => {
+    btn.onclick = () => {
+      const g = btn.dataset.filterGroup, id = btn.dataset.filterId;
+      const on = !activeFilters[g].has(id);
+      setChipState(g, id, on);
+      if (showOnlySelected) showOnlySelected = false;
+      renderFilters();
+      renderCatalog();
+    };
+  });
+}
+
+function renderSelectedStrip(){
+  const ids = Object.keys(selected);
+  const strip = $('selectedStrip');
+  const btn = $('showSelectedBtn');
+  const clearBtn = $('clearSelectedBtn');
+  if (btn){
+    btn.textContent = (showOnlySelected ? '✅ Đang xem đã chọn' : '✅ Đã chọn') + ' (' + ids.length + ')';
+    btn.classList.toggle('active', showOnlySelected);
+  }
+  if (clearBtn) clearBtn.disabled = ids.length === 0;
+  if (!strip) return;
+  if (!ids.length){
+    strip.classList.add('hidden');
+    strip.innerHTML = '';
+    if (showOnlySelected){ showOnlySelected = false; if (btn){ btn.textContent = '✅ Đã chọn (0)'; btn.classList.toggle('active', false); } }
+    return;
+  }
+  strip.classList.remove('hidden');
+  strip.innerHTML = ids.map(id => {
+    const it = catalog.find(x => x.id === id);
+    if (!it) return '';
+    const q = (selected[id] && selected[id].qty) || 1;
+    return '<span class="sel-pill"><b>' + esc(it.ma) + '</b><span class="sel-name" title="' + esc(it.ten) + '">' + esc(it.ten) + '</span><span>x' + q + '</span><button type="button" class="x" data-remove-selected="' + esc(id) + '" title="Bỏ chọn">✕</button></span>';
+  }).join('');
+}
+
+function renderFilters(){
+  catalog.forEach(enrichItem);
+  renderFilterGroup('brandChips', 'brand', FILTER_DEFS.brand);
+  renderFilterGroup('typeChips', 'type', FILTER_DEFS.type);
+  renderFilterGroup('formChips', 'form', FILTER_DEFS.form);
+  renderFilterGroup('extraChips', 'extra', FILTER_DEFS.extra);
+  const parts = [];
+  Object.keys(activeFilters).forEach(g => {
+    activeFilters[g].forEach(id => {
+      const def = (FILTER_DEFS[g] || []).find(d => d.id === id);
+      parts.push(def ? def.label : id);
+    });
+  });
+  $('activeFilterInfo').textContent = parts.length ? ('Đang lọc: ' + parts.join(', ')) : 'Chưa chọn bộ lọc';
+  const clearBtn = $('clearFilters');
+  if (clearBtn) clearBtn.disabled = parts.length === 0 && !$('search').value.trim();
+  renderSelectedStrip();
+}
+
 function renderCatalog(){
+  catalog.forEach(enrichItem);
   const kw = $('search').value.trim().toLowerCase();
   const list = catalog.filter(x => {
-    const hot = /★\s*HOT/i.test(x.ghichu || '');
-    const okGroup = activeGroup === 'Tất cả' || (activeGroup === '★ HOT' ? hot : x.nhom === activeGroup);
-    const okKw = !kw || [x.ma,x.ten,x.model,x.nhom,x.ghichu].join(' ').toLowerCase().includes(kw);
-    return okGroup && okKw;
+    if (showOnlySelected) return !!selected[x.id];
+    for (const g of Object.keys(activeFilters)){
+      const set = activeFilters[g];
+      if (!set.size) continue;
+      const defs = FILTER_DEFS[g].filter(d => set.has(d.id));
+      if (!defs.some(d => d.test(x))) return false;
+    }
+    const okKw = !kw || [x.ma,x.ten,x.model,x.nhom,x.ghichu,x.tinhtrang].join(' ').toLowerCase().includes(kw);
+    return okKw;
   });
   $('countInfo').textContent = 'Hiển thị ' + list.length + ' / ' + catalog.length + ' thiết bị';
-  if (!list.length){ $('catalog').innerHTML = '<div class="empty">Không tìm thấy thiết bị phù hợp.</div>'; return; }
+  if (!list.length){
+    const msg = showOnlySelected ? 'Chưa có thiết bị nào được chọn.' : 'Không tìm thấy thiết bị phù hợp. Thử bỏ bớt bộ lọc.';
+    $('catalog').innerHTML = '<div class="empty">' + msg + '</div>';
+    renderSelectedStrip();
+    const clearBtn = $('clearFilters');
+    if (clearBtn) clearBtn.disabled = Object.keys(activeFilters).every(k => !activeFilters[k].size) && !$('search').value.trim();
+    return;
+  }
   $('catalog').innerHTML = list.map(x => {
     const s = selected[x.id];
     const q = s ? s.qty : 1, p = s ? s.price : x.gia;
-    const isHot = /★\s*HOT/i.test(x.ghichu || '');
+    const isHot = x._hot;
     return '<div class="card ' + (s ? 'selected' : '') + (isHot ? ' hot' : '') + (x.custom ? ' custom' : '') + '" data-id="' + esc(x.id) + '">' +
       '<div class="card-top"><label class="pick"><input type="checkbox" class="chk" data-id="' + esc(x.id) + '" ' + (s ? 'checked' : '') + '><span class="code">' + esc(x.ma) + '</span><span class="tag">' + esc(x.nhom) + '</span></label><span class="warranty">BH ' + x.bh + 'th</span></div>' +
       '<div class="name">' + esc(x.ten) + '</div>' +
@@ -439,8 +621,12 @@ function renderCatalog(){
       (x.custom ? '<div class="custom-tools"><button type="button" class="linkbtn" data-edit="' + esc(x.id) + '">Sửa</button><button type="button" class="linkbtn" data-del="' + esc(x.id) + '">Xoá</button></div>' : '') +
       '</div>';
   }).join('');
+  renderSelectedStrip();
+  const clearBtn = $('clearFilters');
+  if (clearBtn) clearBtn.disabled = Object.keys(activeFilters).every(k => !activeFilters[k].size) && !$('search').value.trim();
 }
-$('search').addEventListener('input', renderCatalog);
+$('search').addEventListener('input', () => { if (showOnlySelected) showOnlySelected = false; renderCatalog(); renderSelectedStrip(); });
+$('clearFilters').addEventListener('click', () => { showOnlySelected = false; clearAllFilters(); });
 $('catalog').addEventListener('change', e => {
   const id = e.target.dataset.id; if (!id) return;
   if (e.target.classList.contains('chk')){
@@ -454,6 +640,25 @@ $('catalog').addEventListener('input', e => {
   if (e.target.classList.contains('qty')) selected[id].qty = Math.max(1, parseInt(e.target.value) || 1);
   if (e.target.classList.contains('pinput')) selected[id].price = Math.max(0, Number(e.target.value) || 0);
   recalc();
+  renderSelectedStrip();
+});
+
+$('showSelectedBtn').addEventListener('click', () => {
+  showOnlySelected = !showOnlySelected;
+  renderCatalog();
+});
+$('clearSelectedBtn').addEventListener('click', () => {
+  if (!Object.keys(selected).length) return;
+  if (!confirm('Bỏ chọn tất cả thiết bị đã chọn?')) return;
+  selected = {};
+  showOnlySelected = false;
+  renderCatalog(); recalc();
+});
+$('selectedStrip').addEventListener('click', e => {
+  const id = e.target.dataset.removeSelected;
+  if (!id) return;
+  delete selected[id];
+  renderCatalog(); recalc();
 });
 
 /* ===================== THIẾT BỊ TỰ NHẬP ===================== */
@@ -516,8 +721,8 @@ $('cSave').onclick = () => {
   }
   saveCustoms();
   closeCustom();
-  activeGroup = 'Tất cả'; $('search').value = '';
-  renderGroups(); renderCatalog(); recalc();
+  $('search').value = '';
+  renderFilters(); renderCatalog(); recalc();
   toast(wasEditing ? 'Đã cập nhật thiết bị tự nhập.' : 'Đã thêm thiết bị vào báo giá.');
 };
 $('catalog').addEventListener('click', e => {
@@ -532,7 +737,7 @@ $('catalog').addEventListener('click', e => {
   catalog = catalog.filter(x => x.id !== delId);
   delete selected[delId];
   saveCustoms();
-  renderGroups(); renderCatalog(); recalc();
+  renderFilters(); renderCatalog(); recalc();
   toast('Đã xoá dòng tự nhập.');
 });
 

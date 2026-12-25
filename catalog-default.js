@@ -624,7 +624,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP thân trụ 2MP Dahua DH-IPC-HFW1239TL1-A-IL",
     "DH-IPC-HFW1239TL1-A-IL",
-    963000,
+    1001000,
     24,
     "Mới",
     "★ HOT | Bullet 2MP, có mic, đèn sáng"
@@ -634,7 +634,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP bán cầu 2MP Dahua DH-IPC-HDW1239V-A-IL",
     "DH-IPC-HDW1239V-A-IL",
-    978000,
+    1018000,
     24,
     "Mới",
     "★ HOT | Dome 2MP, có mic, đèn sáng"
@@ -644,7 +644,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP thân trụ 2MP Dahua DH-IPC-HFW1230TL2-A",
     "DH-IPC-HFW1230TL2-A",
-    770000,
+    725000,
     24,
     "Mới",
     "★ HOT | Bullet 2MP"
@@ -654,7 +654,7 @@ window.DEFAULT_CATALOG = [
     "Camera IP",
     "Camera IP bán cầu 2MP Dahua DH-IPC-HDW1230T2-A",
     "DH-IPC-HDW1230T2-A",
-    770000,
+    725000,
     24,
     "Mới",
     "★ HOT | Dome 2MP"
